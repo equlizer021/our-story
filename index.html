@@ -1,0 +1,2073 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#FDFBF7" />
+  <meta name="description" content="دعوت‌نامه دیجیتال مراسم عقدکنان — پنج‌شنبه ۱۰ دی‌ماه ۱۴۰۵" />
+  <meta property="og:title" content="دعوت‌نامه مراسم عقدکنان | ۱۰ دی‌ماه ۱۴۰۵" />
+  <meta property="og:description" content="با افتخار چشم‌انتظار حضور گرم شما در جشن پیوندمان هستیم." />
+  <meta property="og:type" content="website" />
+  <title>قصه عشق ما | دعوت‌نامه مراسم عقدکنان ۱۴۰۵/۱۰/۱۰</title>
+
+  <!-- فونت فارسی Vazirmatn و Amiri -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --pearl: #FDFBF7;
+      --ivory: #FFFFFF;
+      --champagne: #F7F0E2;
+      --champagne-soft: rgba(247, 240, 226, 0.75);
+      --gold-light: #E8CE8C;
+      --gold-mid: #D4AF37;
+      --gold-rich: #C8A253;
+      --gold-deep: #9A742B;
+      --espresso: #3A3229;
+      --espresso-soft: #6E6254;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      background-color: var(--pearl);
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Vazirmatn', system-ui, -apple-system, sans-serif;
+      background: linear-gradient(180deg, #FDFBF7 0%, #F7F0E2 50%, #FDFBF7 100%);
+      color: var(--espresso);
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, textarea, a {
+      font-family: inherit;
+    }
+
+    .font-poetic {
+      font-family: 'Amiri', 'Vazirmatn', serif;
+    }
+
+    /* بوم انیمیشن تمام‌صفحه ۶۰ فریم */
+    #liquidCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      z-index: 1;
+      pointer-events: none;
+      display: block;
+    }
+
+    /* تزئینات گوشه‌ها */
+    .corner-decor-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 4;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .corner-svg-tr {
+      position: absolute;
+      top: -14px;
+      right: -14px;
+      width: 150px;
+      height: 150px;
+      opacity: 0.45;
+    }
+    .corner-svg-bl {
+      position: absolute;
+      bottom: -14px;
+      left: -14px;
+      width: 150px;
+      height: 150px;
+      opacity: 0.45;
+      transform: rotate(180deg);
+    }
+    @media (min-width: 640px) {
+      .corner-svg-tr, .corner-svg-bl {
+        width: 195px;
+        height: 195px;
+      }
+    }
+
+    /* مسیر اسکرول برای کنترل صحنه‌های Scrollytelling */
+    #scrollTrack {
+      position: relative;
+      height: 560vh;
+      width: 100%;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    /* لایه نمایش صحنه‌های ثابت در 100dvh */
+    #stageViewport {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      z-index: 10;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    /* افکت شیشه‌ای مات لوکس (Glassmorphism) */
+    .pearl-glass {
+      background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.88) 0%,
+        rgba(253, 251, 247, 0.80) 100%
+      );
+      backdrop-filter: blur(18px) saturate(130%);
+      -webkit-backdrop-filter: blur(18px) saturate(130%);
+      border: 1.2px solid rgba(200, 162, 83, 0.42);
+      box-shadow:
+        0 20px 52px rgba(154, 116, 43, 0.14),
+        0 4px 16px rgba(58, 50, 41, 0.05),
+        inset 0 1px 2px rgba(255, 255, 255, 0.95);
+    }
+
+    .pearl-pill {
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(200, 162, 83, 0.40);
+      box-shadow: 0 6px 20px rgba(154, 116, 43, 0.10);
+    }
+
+    /* متن و دکمه طلایی متالیک */
+    .gold-text {
+      background: linear-gradient(135deg, #9A742B 0%, #D4AF37 45%, #B58932 75%, #8A6520 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: #B58932;
+    }
+
+    .gold-btn {
+      background: linear-gradient(135deg, #E6CA85 0%, #C8A253 52%, #9E772C 100%);
+      color: #FFFFFF;
+      border: none;
+      cursor: pointer;
+      text-shadow: 0 1px 2px rgba(58, 50, 41, 0.28);
+      box-shadow: 0 8px 22px rgba(200, 162, 83, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, opacity 0.22s ease;
+    }
+    .gold-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 11px 26px rgba(200, 162, 83, 0.44);
+    }
+    .gold-btn:active {
+      transform: scale(0.97);
+    }
+
+    .outline-gold-btn {
+      background: rgba(255, 255, 255, 0.86);
+      color: var(--espresso);
+      border: 1px solid rgba(200, 162, 83, 0.45);
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+    .outline-gold-btn:hover {
+      background: var(--champagne);
+      border-color: var(--gold-mid);
+    }
+    .outline-gold-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* هدر شناور بالا (دکمه موزیک) */
+    .floating-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: calc(0.75rem + env(safe-area-inset-top, 0px)) 1rem 0.5rem 1rem;
+      pointer-events: none;
+    }
+
+    .music-pill-btn {
+      pointer-events: auto;
+      cursor: pointer;
+      padding: 0.48rem 0.9rem;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--espresso);
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .music-pill-btn:active {
+      transform: scale(0.96);
+    }
+
+    .sound-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 9999px;
+      background: rgba(200, 162, 83, 0.45);
+      transition: background 0.25s ease, box-shadow 0.25s ease;
+    }
+    .sound-dot.playing {
+      background: var(--gold-mid);
+      box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.22);
+      animation: softPulse 1.6s ease-in-out infinite;
+    }
+
+    @keyframes softPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.65; transform: scale(1.22); }
+    }
+
+    /* نوار پیشرفت عمودی اسکرول */
+    .progress-aside {
+      position: fixed;
+      left: 0.75rem;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 25;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+      pointer-events: none;
+    }
+    .progress-track {
+      width: 5px;
+      height: 104px;
+      border-radius: 9999px;
+      background: rgba(200, 162, 83, 0.16);
+      border: 1px solid rgba(200, 162, 83, 0.30);
+      overflow: hidden;
+      position: relative;
+    }
+    #progressBarFill {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 4%;
+      border-radius: 9999px;
+      background: linear-gradient(0deg, #9A742B 0%, #D4AF37 55%, #E8CE8C 100%);
+    }
+    #progressPercent {
+      font-size: 0.64rem;
+      font-weight: 700;
+      color: rgba(154, 116, 43, 0.85);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* لایه‌های داستانی (شتاب‌دهی سخت‌افزاری بدون لگ موبایل) */
+    .story-layer {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      text-align: center;
+      opacity: 0;
+      visibility: hidden;
+      transform: translate3d(0, 24px, 0) scale(0.97);
+      will-change: opacity, transform;
+      pointer-events: none;
+    }
+
+    /* صحنه ۰: افتتاحیه */
+    .opening-badge {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--gold-deep);
+      margin-bottom: 0.4rem;
+    }
+    .opening-title {
+      font-size: clamp(2.35rem, 7vw, 3.3rem);
+      font-weight: 700;
+      line-height: 1.5;
+      margin: 0 0 0.6rem 0;
+    }
+    .opening-subtitle {
+      font-size: 0.85rem;
+      color: var(--espresso-soft);
+      max-width: 280px;
+      line-height: 1.9;
+      margin: 0;
+    }
+    .scroll-cue-wrap {
+      position: absolute;
+      bottom: calc(1.9rem + env(safe-area-inset-bottom, 0px));
+      left: 0;
+      right: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .scroll-cue-pill {
+      width: 26px;
+      height: 42px;
+      border-radius: 9999px;
+      border: 1.2px solid rgba(200, 162, 83, 0.55);
+      background: rgba(255, 255, 255, 0.68);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(154, 116, 43, 0.10);
+    }
+    @keyframes riseCue {
+      0% { transform: translate3d(0, 10px, 0); opacity: 0; }
+      35% { opacity: 1; }
+      75% { opacity: 0.9; }
+      100% { transform: translate3d(0, -10px, 0); opacity: 0; }
+    }
+    .animate-rise-cue {
+      animation: riseCue 2.1s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+
+    /* صحنه ۱: قاب مدالیون طلایی عکس‌های کودکی */
+    .childhood-stack {
+      width: 100%;
+      max-width: 410px;
+      display: flex;
+      flex-direction: column;
+      gap: 1.6rem;
+      padding: 0 0.5rem;
+    }
+    .medallion-row {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      width: 100%;
+    }
+    .medallion-row.bride-row {
+      flex-direction: row-reverse;
+    }
+    .medallion-frame {
+      position: relative;
+      width: 136px;
+      height: 136px;
+      flex-shrink: 0;
+      border-radius: 9999px;
+      padding: 5px;
+      background: linear-gradient(135deg, #F5E2B3 0%, #C8A253 45%, #E8CE8C 75%, #9A742B 100%);
+      box-shadow:
+        0 14px 34px rgba(154, 116, 43, 0.22),
+        0 0 0 6px rgba(255, 255, 255, 0.76);
+    }
+    @media (min-width: 400px) {
+      .medallion-frame {
+        width: 148px;
+        height: 148px;
+      }
+    }
+    .medallion-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 9999px;
+      overflow: hidden;
+      background: radial-gradient(circle, #FAF4E6 0%, #EFE3C8 100%);
+      position: relative;
+      /* تضمین برش دایره‌ای دقیق در Safari iOS هنگام استفاده از transform */
+      -webkit-mask-image: -webkit-radial-gradient(white, black);
+      isolation: isolate;
+    }
+
+    /* کادربندی دقیق kid1.jpg (کودکی داماد): حذف کامل نوار وضعیت گوشی و میز/قاب تلویزیون */
+    .crop-groom-child {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      object-position: 50% 23.5%;
+      transform-origin: 50% 50%;
+      transform: scale(1.78) translate(9.5%, 0%);
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    /* کادربندی دقیق kid2.jpg (کودکی عروس): حذف کامل حاشیه مشکی و قاب تلویزیون LG */
+    .crop-bride-child {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      object-position: 50% 48.6%;
+      transform-origin: 50% 50%;
+      transform: scale(2.55) translate(15%, 0%);
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .caption-card {
+      padding: 0.75rem 1rem;
+      border-radius: 1.1rem;
+      flex: 1;
+    }
+    .caption-text {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1.75;
+      color: var(--espresso);
+    }
+
+    /* صحنه ۲: تلاقی دو خط نور و حلقه‌های ازدواج */
+    .rings-card {
+      padding: 1.75rem 1.5rem;
+      border-radius: 2rem;
+      max-width: 335px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+    }
+    @keyframes ringShimmer {
+      0%, 100% { filter: drop-shadow(0 4px 12px rgba(200, 162, 83, 0.32)); }
+      50% { filter: drop-shadow(0 5px 22px rgba(212, 175, 55, 0.72)); }
+    }
+    .rings-glow {
+      animation: ringShimmer 3s ease-in-out infinite;
+    }
+
+    /* صحنه ۳: قاب طاقی طلایی (Arch) عکس مشترک (couple.jpg) */
+    .arch-frame {
+      position: relative;
+      width: 238px;
+      height: 296px;
+      border-radius: 140px 140px 28px 28px;
+      padding: 6px;
+      background: linear-gradient(145deg, #F6E5BE 0%, #C8A253 48%, #E8CE8C 82%, #9A742B 100%);
+      box-shadow:
+        0 22px 50px rgba(154, 116, 43, 0.23),
+        0 0 0 8px rgba(255, 255, 255, 0.78);
+    }
+    @media (min-width: 400px) {
+      .arch-frame {
+        width: 256px;
+        height: 318px;
+      }
+    }
+    .arch-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 134px 134px 22px 22px;
+      overflow: hidden;
+      background: radial-gradient(circle, #FAF4E6 0%, #EFE3C8 100%);
+      position: relative;
+      -webkit-mask-image: -webkit-radial-gradient(white, black);
+      isolation: isolate;
+    }
+    .crop-couple-today {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      object-position: 50% 42%;
+      transform-origin: 50% 42%;
+      transform: scale(1.06);
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    /* مخفی‌سازی تمیز عکس در صورت عدم وجود فایل بدون نمایش متن یا آیکون شکسته */
+    img.img-missing {
+      opacity: 0 !important;
+    }
+
+    /* صحنه ۴: کارت نهایی دعوت‌نامه */
+    #finalCardLayer {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: calc(3.3rem + env(safe-area-inset-top, 0px)) 0.9rem calc(0.9rem + env(safe-area-inset-bottom, 0px)) 0.9rem;
+      opacity: 0;
+      visibility: hidden;
+      transform: translate3d(0, 26px, 0) scale(0.96);
+      will-change: opacity, transform;
+      pointer-events: none;
+    }
+    #finalCardLayer.interactive {
+      pointer-events: none;
+    }
+    #finalCardLayer.interactive .final-card {
+      pointer-events: auto;
+    }
+
+    .final-card {
+      width: 100%;
+      max-width: 425px;
+      max-height: calc(100vh - 4.4rem);
+      max-height: calc(100dvh - 4.4rem - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      border-radius: 2rem;
+      padding: 1.25rem 1.15rem;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+    @media (min-width: 420px) {
+      .final-card {
+        padding: 1.45rem 1.4rem;
+        gap: 0.95rem;
+      }
+    }
+
+    .ceremony-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.24rem 0.85rem;
+      margin-top: 0.25rem;
+      border-radius: 9999px;
+      background: var(--champagne);
+      border: 1px solid rgba(200, 162, 83, 0.36);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--espresso);
+    }
+
+    .couple-names-heading {
+      font-size: clamp(1.9rem, 6vw, 2.35rem);
+      font-weight: 700;
+      margin: 0.1rem 0;
+      line-height: 1.4;
+    }
+
+    .invitation-prose {
+      margin: 0;
+      font-size: 0.74rem;
+      line-height: 1.8;
+      color: var(--espresso-soft);
+      padding: 0 0.35rem;
+    }
+
+    .date-box {
+      padding: 0.68rem 0.9rem;
+      border-radius: 1rem;
+      background: var(--champagne-soft);
+      border: 1px solid rgba(200, 162, 83, 0.36);
+    }
+
+    /* شبکه روزشمار */
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.45rem;
+    }
+    .cd-cell {
+      border-radius: 0.95rem;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(200, 162, 83, 0.26);
+      padding: 0.48rem 0.2rem;
+      box-shadow: 0 2px 8px rgba(154, 116, 43, 0.05);
+    }
+    .cd-cell.highlight {
+      background: var(--champagne);
+      border-color: rgba(212, 175, 55, 0.52);
+    }
+    .cd-num {
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--espresso);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.25;
+    }
+    .cd-cell.highlight .cd-num {
+      color: var(--gold-deep);
+    }
+    .cd-lbl {
+      font-size: 0.63rem;
+      font-weight: 600;
+      color: var(--gold-deep);
+      margin-top: 0.1rem;
+    }
+
+    /* بخش آدرس و مسیریاب‌ها */
+    .venue-box {
+      border-radius: 1.05rem;
+      background: rgba(255, 255, 255, 0.84);
+      border: 1px solid rgba(200, 162, 83, 0.28);
+      padding: 0.75rem 0.85rem;
+      text-align: right;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+    .venue-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+    }
+    .venue-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 0.75rem;
+      background: var(--champagne);
+      border: 1px solid rgba(200, 162, 83, 0.36);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--gold-deep);
+      margin-top: 2px;
+    }
+    .nav-apps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.42rem;
+    }
+    .nav-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.3rem;
+      padding: 0.45rem 0.35rem;
+      border-radius: 0.72rem;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    /* دکمه‌های عملیاتی کارت نهایی */
+    .actions-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+    }
+    .action-btn {
+      padding: 0.62rem 0.65rem;
+      border-radius: 0.85rem;
+      font-size: 0.74rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+    }
+    .action-btn-full {
+      grid-column: 1 / -1;
+      padding: 0.7rem 0.8rem;
+    }
+
+    .replay-btn {
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 0.25rem;
+      font-size: 0.69rem;
+      font-weight: 500;
+      color: var(--espresso-soft);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      transition: color 0.2s ease;
+    }
+    .replay-btn:hover {
+      color: var(--gold-deep);
+    }
+
+    /* مودال دفتر یادگاری مهمانان */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(58, 50, 41, 0.44);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 1rem;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+    .modal-panel {
+      width: 100%;
+      max-width: 420px;
+      max-height: 85dvh;
+      border-radius: 1.65rem;
+      padding: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+    /* فونت 16px روی فیلدها برای جلوگیری از زوم خودکار Safari در آیفون */
+    .form-input {
+      width: 100%;
+      padding: 0.65rem 0.85rem;
+      border-radius: 0.85rem;
+      background: #FFFFFF;
+      border: 1px solid rgba(200, 162, 83, 0.38);
+      font-size: 16px;
+      color: var(--espresso);
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .form-input::placeholder {
+      color: rgba(110, 98, 84, 0.55);
+      font-size: 0.82rem;
+    }
+    .form-input:focus {
+      border-color: var(--gold-mid);
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.15);
+    }
+
+    .wishes-scroll {
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      max-height: 180px;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      border-top: 1px solid rgba(200, 162, 83, 0.22);
+      padding-top: 0.75rem;
+    }
+    .wish-item {
+      padding: 0.68rem 0.85rem;
+      border-radius: 0.95rem;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(200, 162, 83, 0.22);
+      text-align: right;
+    }
+
+    /* اعلان شناور (Toast) */
+    #toast {
+      position: fixed;
+      bottom: calc(1.4rem + env(safe-area-inset-bottom, 0px));
+      left: 50%;
+      transform: translate3d(-50%, 10px, 0);
+      z-index: 60;
+      padding: 0.58rem 1.15rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--espresso);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease, transform 0.28s ease;
+      white-space: nowrap;
+      max-width: 92vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    #toast.visible {
+      opacity: 1;
+      transform: translate3d(-50%, 0, 0);
+    }
+
+    ::-webkit-scrollbar {
+      width: 0;
+      height: 0;
+      background: transparent;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- موزیک پس‌زمینه محلی (در صورت وجود music.mp3 پخش می‌شود و در غیر این صورت بدون خطا ادامه می‌دهد) -->
+  <audio id="bgAudio" preload="none" loop></audio>
+
+  <!-- بوم تمام‌صفحه رندر ۶۰ فریم (ابریشم مرواریدی، گلبرگ‌های سفید و تلاقی دو خط نور طلایی صعودی) -->
+  <canvas id="liquidCanvas"></canvas>
+
+  <!-- تزئینات ظریف گیاهی سفید و طلایی گوشه‌ها -->
+  <div class="corner-decor-layer" aria-hidden="true">
+    <svg class="corner-svg-tr" viewBox="0 0 200 200" fill="none">
+      <path d="M195 10 C150 25, 115 60, 95 110" stroke="#C8A253" stroke-width="1.2" stroke-linecap="round"/>
+      <path d="M165 30 C145 20, 125 25, 115 40 C135 45, 155 42, 165 30Z" fill="#FFFFFF" stroke="#C8A253" stroke-width="0.9"/>
+      <path d="M140 58 C118 52, 102 62, 98 80 C118 82, 134 74, 140 58Z" fill="#FFFFFF" stroke="#C8A253" stroke-width="0.9"/>
+      <circle cx="172" cy="18" r="10" fill="#FFFFFF" stroke="#D4AF37" stroke-width="0.8"/>
+      <circle cx="172" cy="18" r="3" fill="#D4AF37"/>
+    </svg>
+    <svg class="corner-svg-bl" viewBox="0 0 200 200" fill="none">
+      <path d="M195 10 C150 25, 115 60, 95 110" stroke="#C8A253" stroke-width="1.2" stroke-linecap="round"/>
+      <path d="M165 30 C145 20, 125 25, 115 40 C135 45, 155 42, 165 30Z" fill="#FFFFFF" stroke="#C8A253" stroke-width="0.9"/>
+      <path d="M140 58 C118 52, 102 62, 98 80 C118 82, 134 74, 140 58Z" fill="#FFFFFF" stroke="#C8A253" stroke-width="0.9"/>
+      <circle cx="172" cy="18" r="10" fill="#FFFFFF" stroke="#D4AF37" stroke-width="0.8"/>
+      <circle cx="172" cy="18" r="3" fill="#D4AF37"/>
+    </svg>
+  </div>
+
+  <!-- دکمه شناور پخش/قطع موزیک در بالای صفحه -->
+  <header class="floating-header">
+    <button type="button" id="floatingMusicBtn" onclick="toggleMusic()" class="pearl-pill music-pill-btn" aria-label="پخش یا توقف موزیک">
+      <span id="floatingSoundDot" class="sound-dot"></span>
+      <span id="floatingSoundLabel">پخش موزیک</span>
+    </button>
+  </header>
+
+  <!-- نشانگر پیشرفت اسکرول در لبه چپ -->
+  <aside class="progress-aside" aria-hidden="true">
+    <div class="progress-track">
+      <div id="progressBarFill"></div>
+    </div>
+    <span id="progressPercent">۰٪</span>
+  </aside>
+
+  <!-- لایه ثابت نمایش صحنه‌های داستانی -->
+  <main id="stageViewport">
+
+    <!-- ===================================================================
+         صحنه افتتاحیه (۰٪ تا ۱۱٪): شروع قصه و راهنمای اسکرول صعودی
+         =================================================================== -->
+    <section id="stage0" class="story-layer" style="opacity: 1; visibility: visible; transform: translate3d(0,0,0) scale(1);">
+      <div class="rings-glow" style="margin-bottom: 0.9rem;">
+        <svg width="96" height="62" viewBox="0 0 120 74" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="ringGradOpen" x1="0" y1="0" x2="120" y2="74" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#F6E5B8"/>
+              <stop offset="45%" stop-color="#D4AF37"/>
+              <stop offset="100%" stop-color="#9A742B"/>
+            </linearGradient>
+          </defs>
+          <circle cx="44" cy="40" r="22" stroke="url(#ringGradOpen)" stroke-width="4.2"/>
+          <circle cx="76" cy="40" r="22" stroke="url(#ringGradOpen)" stroke-width="4.2"/>
+          <polygon points="76,10 81,16 76,22 71,16" fill="#FFFFFF" stroke="#D4AF37" stroke-width="1.2"/>
+          <path d="M76 4V8M67 16H63M89 16H85" stroke="#D4AF37" stroke-width="1.2" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <span id="openingEventBadge" class="opening-badge">دعوت به مراسم عقدکنان</span>
+      <h1 id="openingTitle" class="font-poetic opening-title gold-text">قصه عشق ما</h1>
+      <p id="openingSubtitle" class="opening-subtitle">از دو دنیای کوچک تا یک پیمان ابدی...</p>
+
+      <div class="scroll-cue-wrap" onclick="scrollToFirstScene()" style="pointer-events: auto; cursor: pointer;">
+        <div class="scroll-cue-pill">
+          <svg width="15" height="15" class="animate-rise-cue" style="color: var(--gold-deep);" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+          </svg>
+        </div>
+        <span style="font-size: 0.7rem; color: var(--espresso-soft); font-weight: 500;">برای آغاز داستان، صفحه را به بالا بکشید</span>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         صحنه ۱ (۱۱٪ تا ۳۶٪): دو خط نور مجزا و مدالیون‌های کودکی (kid1.jpg و kid2.jpg)
+         =================================================================== -->
+    <section id="stage1" class="story-layer">
+      <div class="childhood-stack">
+
+        <!-- مدالیون کودکی داماد (kid1.jpg) -->
+        <div class="medallion-row">
+          <div class="medallion-frame">
+            <div class="medallion-inner">
+              <img
+                src="./kid1.jpg"
+                alt=""
+                draggable="false"
+                decoding="async"
+                class="crop-groom-child"
+                onerror="this.classList.add('img-missing')"
+              />
+            </div>
+            <!-- گل سفید تزئینی روی قاب طلایی -->
+            <svg style="position:absolute; bottom:-8px; right:-8px; width:38px; height:38px; filter:drop-shadow(0 2px 5px rgba(154,116,43,0.18));" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+              <circle cx="24" cy="14" r="8" fill="#FFFFFF" stroke="#E8CE8C" stroke-width="1"/>
+              <circle cx="34" cy="24" r="8" fill="#FFFFFF" stroke="#E8CE8C" stroke-width="1"/>
+              <circle cx="24" cy="34" r="8" fill="#FFFFFF" stroke="#E8CE8C" stroke-width="1"/>
+              <circle cx="14" cy="24" r="8" fill="#FFFFFF" stroke="#E8CE8C" stroke-width="1"/>
+              <circle cx="24" cy="24" r="4.5" fill="#D4AF37"/>
+            </svg>
+          </div>
+          <div class="pearl-pill caption-card" style="text-align: right;">
+            <p id="captionKidGroom" class="font-poetic caption-text">دو دنیای کوچک، دو مسیر جدا...</p>
+          </div>
+        </div>
+
+        <!-- مدالیون کودکی عروس (kid2.jpg) -->
+        <div class="medallion-row bride-row">
+          <div class="medallion-frame">
+            <div class="medallion-inner">
+              <img
+                src="./kid2.jpg"
+                alt=""
+                draggable="false"
+                decoding="async"
+                class="crop-bride-child"
+                onerror="this.classList.add('img-missing')"
+              />
+            </div>
+            <!-- گل سفید تزئینی روی قاب طلایی -->
+            <svg style="position:absolute; top:-8px; left:-8px; width:38px; height:38px; filter:drop-shadow(0 2px 5px rgba(154,116,43,0.18));" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+              <circle cx="24" cy="14" r="8" fill="#FFFFFF" stroke="#E8CE8C" stroke-width="1"/>
+              <circle cx="34" cy="24" r="8" fill="#FFFFFF" stroke="#E8CE8C" stroke-width="1"/>
+              <circle cx="24" cy="34" r="8" fill="#FFFFFF" stroke="#E8CE8C" stroke-width="1"/>
+              <circle cx="14" cy="24" r="8" fill="#FFFFFF" stroke="#E8CE8C" stroke-width="1"/>
+              <circle cx="24" cy="24" r="4.5" fill="#D4AF37"/>
+            </svg>
+          </div>
+          <div class="pearl-pill caption-card" style="text-align: left;">
+            <p id="captionKidBride" class="font-poetic caption-text">...با رویاهایی که قرار بود یکی شوند</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         صحنه ۲ (۳۶٪ تا ۵۶٪): تلاقی دو خط نور در مرکز و دو حلقه ازدواج طلایی
+         =================================================================== -->
+    <section id="stage2" class="story-layer">
+      <div class="pearl-glass rings-card">
+        <div class="rings-glow">
+          <svg width="132" height="86" viewBox="0 0 140 90" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="ringGradLeft" x1="15" y1="18" x2="90" y2="80" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FFF4D4"/>
+                <stop offset="40%" stop-color="#D4AF37"/>
+                <stop offset="78%" stop-color="#E8CE8C"/>
+                <stop offset="100%" stop-color="#9A742B"/>
+              </linearGradient>
+              <linearGradient id="ringGradRight" x1="50" y1="15" x2="125" y2="82" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FFF7DF"/>
+                <stop offset="35%" stop-color="#E0BC5B"/>
+                <stop offset="70%" stop-color="#C8A253"/>
+                <stop offset="100%" stop-color="#8F6922"/>
+              </linearGradient>
+            </defs>
+            <!-- حلقه اول -->
+            <circle cx="52" cy="49" r="26" stroke="url(#ringGradLeft)" stroke-width="5.6"/>
+            <!-- حلقه دوم درهم‌تنیده -->
+            <circle cx="88" cy="49" r="26" stroke="url(#ringGradRight)" stroke-width="5.6"/>
+            <!-- قوس تلاقی سه بعدی دو حلقه -->
+            <path d="M 68.5 28.8 A 26 26 0 0 1 77.8 49" stroke="url(#ringGradLeft)" stroke-width="5.8" stroke-linecap="round"/>
+            <!-- نگین الماس درخشان -->
+            <polygon points="88,13 95,21 88,29 81,21" fill="#FFFFFF" stroke="#C8A253" stroke-width="1.5"/>
+            <path d="M88 5V9.5M75 21H70.5M105.5 21H101M78.5 11.5L75.5 8.5M97.5 11.5L100.5 8.5" stroke="#D4AF37" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <p id="captionRings" class="font-poetic gold-text" style="margin: 0; font-size: clamp(1.45rem, 4.8vw, 1.85rem); font-weight: 700; line-height: 1.75;">
+          تا روزی که مسیرهایمان به هم رسید...
+        </p>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         صحنه ۳ (۵۶٪ تا ۷۷٪): صعود مارپیچی خطوط نور و قاب طاقی عکس مشترک (couple.jpg)
+         =================================================================== -->
+    <section id="stage3" class="story-layer">
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 1rem; max-width: 345px;">
+        <div class="arch-frame">
+          <div class="arch-inner">
+            <img
+              src="./couple.jpg"
+              alt=""
+              draggable="false"
+              decoding="async"
+              class="crop-couple-today"
+              onerror="this.classList.add('img-missing')"
+            />
+          </div>
+
+          <!-- دسته گل سفید و برگ طلایی گوشه پایین قاب طاقی -->
+          <svg style="position:absolute; bottom:-14px; right:-14px; width:62px; height:62px; filter:drop-shadow(0 4px 10px rgba(154,116,43,0.22));" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <path d="M10 48 C20 35, 36 28, 52 30" stroke="#C8A253" stroke-width="1.5" stroke-linecap="round"/>
+            <ellipse cx="44" cy="24" rx="10" ry="5" transform="rotate(-25 44 24)" fill="#FFFFFF" stroke="#C8A253" stroke-width="0.9"/>
+            <circle cx="28" cy="34" r="9" fill="#FFFFFF" stroke="#E8CE8C" stroke-width="1"/>
+            <circle cx="38" cy="40" r="8" fill="#FFFFFF" stroke="#E8CE8C" stroke-width="1"/>
+            <circle cx="28" cy="34" r="3.5" fill="#D4AF37"/>
+            <circle cx="38" cy="40" r="3" fill="#D4AF37"/>
+          </svg>
+        </div>
+
+        <div class="pearl-pill" style="padding: 0.6rem 1.25rem; border-radius: 9999px;">
+          <p id="captionCouple" class="font-poetic" style="margin: 0; font-size: clamp(1.2rem, 4.2vw, 1.48rem); font-weight: 700; color: var(--espresso);">
+            و امروز، آغاز یک زندگی ابدی در کنار هم
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         صحنه ۴ (۷۷٪ تا ۱۰۰٪): حلقه نورانی و کارت اصلی دعوت‌نامه
+         =================================================================== -->
+    <section id="finalCardLayer" aria-label="کارت دعوت مراسم عقدکنان">
+      <div class="pearl-glass final-card">
+
+        <!-- تاج حلقه‌ها و سرآغاز -->
+        <div style="display: flex; flex-direction: column; align-items: center;">
+          <svg width="74" height="44" class="rings-glow" viewBox="0 0 120 74" fill="none" aria-hidden="true">
+            <circle cx="44" cy="40" r="20" stroke="#C8A253" stroke-width="3.8"/>
+            <circle cx="76" cy="40" r="20" stroke="#D4AF37" stroke-width="3.8"/>
+            <polygon points="76,12 80,17 76,22 72,17" fill="#FFFFFF" stroke="#C8A253" stroke-width="1.1"/>
+          </svg>
+          <span id="cardBismillah" style="font-size: 0.68rem; font-weight: 600; color: var(--gold-deep); letter-spacing: 0.04em;">به نام خالق عشق</span>
+          <div class="ceremony-badge">
+            <span style="width: 6px; height: 6px; border-radius: 9999px; background: var(--gold-mid); display: inline-block;"></span>
+            <span id="cardEventTitle">مراسم عقدکنان</span>
+          </div>
+        </div>
+
+        <!-- نام عروس و داماد و متن دعوت‌نامه -->
+        <div>
+          <h2 id="cardCoupleNames" class="font-poetic couple-names-heading gold-text">علی و سارا</h2>
+          <p id="cardInvitationText" class="invitation-prose">
+            با افتخار، چشم‌انتظار حضور گرم شما در جشن پیوندمان هستیم
+          </p>
+        </div>
+
+        <!-- تاریخ و ساعت مراسم -->
+        <div class="date-box">
+          <div id="cardDateText" style="font-size: 0.92rem; font-weight: 800; color: var(--espresso);">
+            پنج‌شنبه ۱۰ دی‌ماه ۱۴۰۵
+          </div>
+          <div style="display: flex; align-items: center; justify-content: center; gap: 0.55rem; margin-top: 0.25rem; font-size: 0.76rem; font-weight: 700; color: var(--gold-deep);">
+            <span id="cardDateNumeric" style="letter-spacing: 0.05em;">۱۴۰۵/۱۰/۱۰</span>
+            <span style="width: 4px; height: 4px; border-radius: 9999px; background: var(--gold-rich);"></span>
+            <span id="cardTimeText">ساعت ۱۸:۰۰</span>
+          </div>
+        </div>
+
+        <!-- روزشمار زنده تا ۱۰ دی ۱۴۰۵ (۳۱ دسامبر ۲۰۲۶) -->
+        <div>
+          <div id="countdownLabel" style="font-size: 0.68rem; color: var(--espresso-soft); margin-bottom: 0.4rem; font-weight: 500;">
+            روزشمار تا آغاز مراسم
+          </div>
+          <div class="countdown-grid" dir="rtl">
+            <div class="cd-cell">
+              <div id="cdDays" class="cd-num">۰۰</div>
+              <div class="cd-lbl">روز</div>
+            </div>
+            <div class="cd-cell">
+              <div id="cdHours" class="cd-num">۰۰</div>
+              <div class="cd-lbl">ساعت</div>
+            </div>
+            <div class="cd-cell">
+              <div id="cdMinutes" class="cd-num">۰۰</div>
+              <div class="cd-lbl">دقیقه</div>
+            </div>
+            <div class="cd-cell highlight">
+              <div id="cdSeconds" class="cd-num">۰۰</div>
+              <div class="cd-lbl">ثانیه</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- آدرس و دکمه‌های مسیریابی (نشان، بلد، گوگل مپ) -->
+        <div class="venue-box">
+          <div class="venue-header">
+            <div class="venue-icon" aria-hidden="true">
+              <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+            </div>
+            <div style="flex: 1; min-width: 0;">
+              <div id="cardVenueName" style="font-size: 0.72rem; font-weight: 800; color: var(--gold-deep);">مکان برگزاری مراسم</div>
+              <div id="cardAddress" style="font-size: 0.74rem; font-weight: 500; color: var(--espresso); line-height: 1.65; margin-top: 0.1rem;">
+                آدرس دقیق مراسم
+              </div>
+            </div>
+          </div>
+
+          <div class="nav-apps-grid">
+            <a id="btnNeshan" href="#" target="_blank" rel="noopener noreferrer" onclick="openNavigation(event, 'neshan')" class="outline-gold-btn nav-chip">
+              <svg width="13" height="13" style="color: var(--gold-deep);" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
+              </svg>
+              <span>نشان</span>
+            </a>
+            <a id="btnBalad" href="#" target="_blank" rel="noopener noreferrer" onclick="openNavigation(event, 'balad')" class="outline-gold-btn nav-chip">
+              <svg width="13" height="13" style="color: var(--gold-deep);" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+              </svg>
+              <span>بلد</span>
+            </a>
+            <a id="btnGoogleMaps" href="#" target="_blank" rel="noopener noreferrer" onclick="openNavigation(event, 'googleMaps')" class="outline-gold-btn nav-chip">
+              <svg width="13" height="13" style="color: var(--gold-deep);" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="9" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 010 18M12 3a14.5 14.5 0 000 18" />
+              </svg>
+              <span>گوگل‌مپ</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- دکمه‌های کاربردی کارت نهایی: پیام یادگاری، موزیک، ذخیره در تقویم -->
+        <div class="actions-grid">
+          <button type="button" onclick="openGuestbookModal()" class="gold-btn action-btn action-btn-full">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+            </svg>
+            <span>ارسال پیام یادگاری و تبریک</span>
+          </button>
+
+          <button type="button" id="cardMusicBtn" onclick="toggleMusic()" class="outline-gold-btn action-btn">
+            <span id="cardSoundDot" class="sound-dot"></span>
+            <span id="cardSoundLabel">پخش موزیک</span>
+          </button>
+
+          <button type="button" onclick="downloadCalendarICS()" class="outline-gold-btn action-btn">
+            <svg width="15" height="15" style="color: var(--gold-deep);" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+            <span>ذخیره در تقویم</span>
+          </button>
+        </div>
+
+        <!-- مشاهده مجدد داستان -->
+        <button type="button" onclick="replayStory()" class="replay-btn">
+          <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          <span>مشاهده مجدد قصه ما</span>
+        </button>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- مسیر اسکرول کنترل‌کننده انیمیشن -->
+  <div id="scrollTrack"></div>
+
+  <!-- =====================================================================
+       مودال فرم ارسال پیام یادگاری / تبریک مهمانان
+       ===================================================================== -->
+  <div id="guestbookModal" class="modal-backdrop" onclick="handleBackdropClick(event)">
+    <div class="pearl-glass modal-panel" role="dialog" aria-modal="true" aria-labelledby="guestbookTitle">
+      <div style="display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(200, 162, 83, 0.25); padding-bottom: 0.7rem;">
+        <div style="text-align: right;">
+          <h3 id="guestbookTitle" style="margin: 0; font-size: 0.92rem; font-weight: 800; color: var(--espresso);">دفتر یادگاری مهمانان</h3>
+          <p style="margin: 0.15rem 0 0 0; font-size: 0.69rem; color: var(--espresso-soft);">پیام تبریک و آرزوی زیبای خود را به یادگار بنویسید</p>
+        </div>
+        <button type="button" onclick="closeGuestbookModal()" style="width: 30px; height: 30px; border-radius: 9999px; border: 1px solid rgba(200,162,83,0.3); background: var(--champagne); color: var(--espresso); cursor: pointer; font-size: 0.8rem; display: flex; align-items: center; justify-content: center;" aria-label="بستن">✕</button>
+      </div>
+
+      <form id="guestbookForm" onsubmit="submitWish(event)" style="display: flex; flex-direction: column; gap: 0.6rem;">
+        <input
+          type="text"
+          id="wishName"
+          required
+          maxlength="60"
+          placeholder="نام و نام خانوادگی شما"
+          class="form-input"
+        />
+        <textarea
+          id="wishText"
+          rows="3"
+          required
+          maxlength="350"
+          placeholder="پیام تبریک و آرزوی شما برای عروس و داماد..."
+          class="form-input"
+          style="resize: none;"
+        ></textarea>
+        <button type="submit" id="wishSubmitBtn" class="gold-btn" style="width: 100%; padding: 0.72rem; border-radius: 0.85rem; font-size: 0.8rem; font-weight: 700;">
+          ثبت پیام یادگاری
+        </button>
+      </form>
+
+      <div id="wishesList" class="wishes-scroll"></div>
+    </div>
+  </div>
+
+  <!-- اعلان شناور (Toast) -->
+  <div id="toast" class="pearl-pill" role="status" aria-live="polite"></div>
+
+  <script>
+    // =========================================================================
+    // تنظیمات اصلی کارت دعوت (CONFIG)
+    // تنها کافی است مقادیر زیر را ویرایش کنید تا در کل صفحه، روزشمار و تقویم اعمال شود.
+    // =========================================================================
+    const CONFIG = {
+      // نام داماد و عروس (یا عنوان نمایشی زوج)
+      groomName: 'علی',
+      brideName: 'سارا',
+      coupleDisplayName: '', // در صورت خالی بودن، به‌صورت خودکار «نام داماد و نام عروس» نمایش داده می‌شود
+
+      // عنوان و متن دعوت‌نامه
+      bismillahText: 'به نام خالق عشق',
+      eventTitle: 'مراسم عقدکنان',
+      invitationText: 'با افتخار و شادمانی، چشم‌انتظار حضور گرم و پرمهرتان در جشن پیوندمان هستیم تا آغاز این مسیر روشن را در کنار هم جشن بگیریم.',
+
+      // تاریخ و ساعت مراسم (پنج‌شنبه ۱۰ دی‌ماه ۱۴۰۵ معادل ۳۱ دسامبر ۲۰۲۶)
+      dateText: 'پنج‌شنبه ۱۰ دی‌ماه ۱۴۰۵',
+      dateNumeric: '۱۴۰۵/۱۰/۱۰',
+      timeText: 'ساعت ۱۸:۰۰ الی ۲۲:۰۰',
+      targetDateISO: '2026-12-31T18:00:00+03:30', // تاریخ دقیق برای روزشمار زنده و فایل تقویم (.ics)
+      durationHours: 4,
+
+      // اطلاعات مکان و لینک‌های مسیریابی
+      venueName: 'مکان برگزاری مراسم',
+      address: 'تهران، زعفرانیه، خیابان مقدس اردبیلی، تالار پذیرایی (آدرس دقیق مراسم)',
+      locations: {
+        neshan: 'https://nshn.ir/',             // لینک مسیریاب نشان
+        balad: 'https://balad.ir/',             // لینک مسیریاب بلد
+        googleMaps: 'https://maps.google.com/'  // لینک گوگل مپ
+      },
+
+      // جملات شاعرانه صحنه‌های داستان
+      story: {
+        openingBadge: 'دعوت به مراسم عقدکنان',
+        openingTitle: 'قصه عشق ما',
+        openingSubtitle: 'از دو دنیای کوچک تا یک پیمان ابدی...',
+        kidGroomCaption: 'دو دنیای کوچک، دو مسیر جدا...',
+        kidBrideCaption: '...با رویاهایی که قرار بود یکی شوند',
+        ringsCaption: 'تا روزی که مسیرهایمان در تلاقی عشق یکی شد...',
+        coupleCaption: 'و امروز، آغاز یک زندگی ابدی در کنار هم'
+      },
+
+      // تنظیمات موزیک پس‌زمینه
+      music: {
+        file: './music.mp3',   // اگر فایل music.mp3 در پوشه باشد پخش می‌شود؛ اگر نباشد بدون هیچ خطایی ملودی ملایم جایگزین فعال می‌شود
+        volume: 0.75,
+        enableSoftPianoFallback: true
+      },
+
+      // تنظیمات دفتر یادگاری مهمانان
+      guestbook: {
+        // اختیاری: اگر لینک Webhook (مثل Formspree یا Google Apps Script) دارید اینجا قرار دهید تا پیام‌ها آنلاین هم ارسال شوند
+        webhookUrl: '',
+        defaultWishes: [
+          {
+            name: 'خانواده و دوستان',
+            text: 'پیوندتان مبارک و پر از عشق، آرامش و خوشبختی ابدی باد.'
+          }
+        ]
+      }
+    };
+
+    // =========================================================================
+    // ۱. اعمال اطلاعات CONFIG در کل صفحه
+    // =========================================================================
+    function getCoupleFullName() {
+      if (CONFIG.coupleDisplayName && CONFIG.coupleDisplayName.trim()) {
+        return CONFIG.coupleDisplayName.trim();
+      }
+      return `${CONFIG.groomName} و ${CONFIG.brideName}`;
+    }
+
+    function applyConfig() {
+      const coupleNames = getCoupleFullName();
+
+      document.title = `${CONFIG.story.openingTitle} | ${coupleNames} - ${CONFIG.dateNumeric}`;
+      document.getElementById('openingEventBadge').textContent = CONFIG.story.openingBadge;
+      document.getElementById('openingTitle').textContent = CONFIG.story.openingTitle;
+      document.getElementById('openingSubtitle').textContent = CONFIG.story.openingSubtitle;
+
+      document.getElementById('captionKidGroom').textContent = CONFIG.story.kidGroomCaption;
+      document.getElementById('captionKidBride').textContent = CONFIG.story.kidBrideCaption;
+      document.getElementById('captionRings').textContent = CONFIG.story.ringsCaption;
+      document.getElementById('captionCouple').textContent = CONFIG.story.coupleCaption;
+
+      document.getElementById('cardBismillah').textContent = CONFIG.bismillahText;
+      document.getElementById('cardEventTitle').textContent = CONFIG.eventTitle;
+      document.getElementById('cardCoupleNames').textContent = coupleNames;
+      document.getElementById('cardInvitationText').textContent = CONFIG.invitationText;
+      document.getElementById('cardDateText').textContent = CONFIG.dateText;
+      document.getElementById('cardDateNumeric').textContent = CONFIG.dateNumeric;
+      document.getElementById('cardTimeText').textContent = CONFIG.timeText;
+      document.getElementById('cardVenueName').textContent = CONFIG.venueName;
+      document.getElementById('cardAddress').textContent = CONFIG.address;
+
+      const navMap = [
+        { id: 'btnNeshan', key: 'neshan' },
+        { id: 'btnBalad', key: 'balad' },
+        { id: 'btnGoogleMaps', key: 'googleMaps' }
+      ];
+      navMap.forEach(({ id, key }) => {
+        const el = document.getElementById(id);
+        const url = (CONFIG.locations && CONFIG.locations[key] || '').trim();
+        el.href = url || '#';
+      });
+    }
+
+    function openNavigation(e, providerKey) {
+      const url = (CONFIG.locations && CONFIG.locations[providerKey] || '').trim();
+      if (!url) {
+        e.preventDefault();
+        showToast('لینک این مسیریاب هنوز در تنظیمات وارد نشده است');
+      }
+    }
+
+    // =========================================================================
+    // ۲. روزشمار زنده دقیق تا ۱۰ دی‌ماه ۱۴۰۵ (۳۱ دسامبر ۲۰۲۶)
+    // =========================================================================
+    const targetTimestamp = new Date(CONFIG.targetDateISO).getTime();
+    const FA_DIGITS = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+
+    function toPersianDigits(val, pad = 2) {
+      const s = pad > 0 ? String(val).padStart(pad, '0') : String(val);
+      return s.replace(/\d/g, d => FA_DIGITS[d]);
+    }
+
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = Math.max(0, targetTimestamp - now);
+
+      const days = Math.floor(diff / 86400000);
+      const hours = Math.floor((diff / 3600000) % 24);
+      const minutes = Math.floor((diff / 60000) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('cdDays').textContent = toPersianDigits(days);
+      document.getElementById('cdHours').textContent = toPersianDigits(hours);
+      document.getElementById('cdMinutes').textContent = toPersianDigits(minutes);
+      document.getElementById('cdSeconds').textContent = toPersianDigits(seconds);
+
+      if (diff === 0) {
+        document.getElementById('countdownLabel').textContent = 'لحظه زیبای پیوند فرا رسیده است';
+      }
+    }
+
+    // =========================================================================
+    // ۳. مدیریت هوشمند موزیک پس‌زمینه (music.mp3 بدون خطا در صورت عدم وجود فایل)
+    // =========================================================================
+    const bgAudio = document.getElementById('bgAudio');
+    let musicPlaying = false;
+    let mp3Checked = false;
+    let mp3Available = false;
+    let fallbackAudioCtx = null;
+    let fallbackTimer = null;
+
+    function syncMusicUI(playing) {
+      const dots = [document.getElementById('floatingSoundDot'), document.getElementById('cardSoundDot')];
+      const labels = [document.getElementById('floatingSoundLabel'), document.getElementById('cardSoundLabel')];
+
+      dots.forEach(d => {
+        if (!d) return;
+        d.classList.toggle('playing', playing);
+      });
+      labels.forEach(l => {
+        if (!l) return;
+        l.textContent = playing ? 'توقف موزیک' : 'پخش موزیک';
+      });
+    }
+
+    function stopFallbackPiano() {
+      if (fallbackTimer) {
+        clearInterval(fallbackTimer);
+        fallbackTimer = null;
+      }
+    }
+
+    function startFallbackPiano() {
+      if (!CONFIG.music.enableSoftPianoFallback) {
+        musicPlaying = false;
+        syncMusicUI(false);
+        showToast('فایل music.mp3 در پوشه پروژه یافت نشد');
+        return;
+      }
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        if (!fallbackAudioCtx) fallbackAudioCtx = new AudioCtx();
+        if (fallbackAudioCtx.state === 'suspended') fallbackAudioCtx.resume();
+
+        const notes = [261.63, 329.63, 392.00, 493.88, 523.25, 493.88, 392.00, 329.63];
+        let step = 0;
+
+        const playChime = () => {
+          if (!musicPlaying || !fallbackAudioCtx) return;
+          const now = fallbackAudioCtx.currentTime;
+          const osc = fallbackAudioCtx.createOscillator();
+          const gain = fallbackAudioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(notes[step % notes.length], now);
+
+          gain.gain.setValueAtTime(0.0004, now);
+          gain.gain.exponentialRampToValueAtTime(0.042, now + 0.07);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.3);
+
+          osc.connect(gain);
+          gain.connect(fallbackAudioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 2.4);
+          step++;
+        };
+
+        playChime();
+        stopFallbackPiano();
+        fallbackTimer = setInterval(playChime, 1150);
+      } catch (_) {
+        // ادامه بدون هیچ‌گونه خطا
+      }
+    }
+
+    function toggleMusic() {
+      if (musicPlaying) {
+        musicPlaying = false;
+        try { bgAudio.pause(); } catch (_) {}
+        stopFallbackPiano();
+        syncMusicUI(false);
+        return;
+      }
+
+      musicPlaying = true;
+      syncMusicUI(true);
+
+      // اگر قبلاً مشخص شده که music.mp3 وجود ندارد، مستقیم ملودی جایگزین اجرا شود
+      if (mp3Checked && !mp3Available) {
+        startFallbackPiano();
+        return;
+      }
+
+      try {
+        if (!bgAudio.getAttribute('src')) {
+          bgAudio.src = CONFIG.music.file || './music.mp3';
+        }
+        bgAudio.volume = typeof CONFIG.music.volume === 'number' ? CONFIG.music.volume : 0.75;
+
+        const playPromise = bgAudio.play();
+        if (playPromise !== undefined) {
+          playPromise
+            .then(() => {
+              mp3Checked = true;
+              mp3Available = true;
+            })
+            .catch(() => {
+              mp3Checked = true;
+              mp3Available = false;
+              if (musicPlaying) startFallbackPiano();
+            });
+        }
+      } catch (_) {
+        mp3Checked = true;
+        mp3Available = false;
+        if (musicPlaying) startFallbackPiano();
+      }
+    }
+
+    bgAudio.addEventListener('error', () => {
+      mp3Checked = true;
+      mp3Available = false;
+      if (musicPlaying && !fallbackTimer) {
+        startFallbackPiano();
+      }
+    });
+
+    // =========================================================================
+    // ۴. موتور انیمیشن ۶۰ فریم Scrollytelling صعودی (تلاقی دو خط نور طلایی)
+    // =========================================================================
+    const canvas = document.getElementById('liquidCanvas');
+    const ctx = canvas.getContext('2d', { alpha: false });
+
+    let width = window.innerWidth;
+    let height = window.innerHeight;
+    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    // پیش‌رندر اسپرایت گلبرگ سفید روی بوم کوچک جهت اجرای ۶۰ فریم واقعی بدون افت فریم در موبایل
+    const petalSprite = document.createElement('canvas');
+    petalSprite.width = 64;
+    petalSprite.height = 64;
+    (function buildPetalSprite() {
+      const pctx = petalSprite.getContext('2d');
+      const s = 18;
+      pctx.translate(32, 32);
+      pctx.beginPath();
+      pctx.moveTo(0, -s);
+      pctx.bezierCurveTo(s * 0.86, -s * 0.38, s * 0.72, s * 0.72, 0, s);
+      pctx.bezierCurveTo(-s * 0.72, s * 0.72, -s * 0.86, -s * 0.38, 0, -s);
+      pctx.shadowColor = 'rgba(200, 162, 83, 0.30)';
+      pctx.shadowBlur = 7;
+      pctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
+      pctx.fill();
+      pctx.shadowBlur = 0;
+      pctx.strokeStyle = 'rgba(212, 175, 55, 0.26)';
+      pctx.lineWidth = 0.9;
+      pctx.stroke();
+    })();
+
+    function resizeCanvas() {
+      width = window.innerWidth;
+      height = window.innerHeight;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    window.addEventListener('resize', resizeCanvas, { passive: true });
+    resizeCanvas();
+
+    let targetProgress = 0;
+    let smoothProgress = 0;
+    let animTime = 0;
+
+    // ذرات نور طلایی شناور به سمت بالا
+    const goldDust = Array.from({ length: 36 }, () => ({
+      x: Math.random(),
+      y: Math.random(),
+      r: Math.random() * 1.9 + 0.7,
+      speedY: Math.random() * 0.00042 + 0.00018,
+      phase: Math.random() * Math.PI * 2
+    }));
+
+    // گلبرگ‌های سفید شناور
+    const whitePetals = Array.from({ length: 15 }, () => ({
+      x: Math.random(),
+      y: Math.random(),
+      scale: Math.random() * 0.55 + 0.52,
+      angle: Math.random() * Math.PI * 2,
+      spin: (Math.random() - 0.5) * 0.013,
+      speedY: Math.random() * 0.00032 + 0.00015,
+      swayPhase: Math.random() * Math.PI * 2
+    }));
+
+    function clamp01(v) {
+      return v < 0 ? 0 : v > 1 ? 1 : v;
+    }
+
+    function rangeProgress(p, start, end) {
+      return clamp01((p - start) / (end - start));
+    }
+
+    function getMaxScroll() {
+      const docH = Math.max(
+        document.body ? document.body.scrollHeight : 0,
+        document.documentElement ? document.documentElement.scrollHeight : 0
+      );
+      return Math.max(1, docH - window.innerHeight);
+    }
+
+    function updateScrollTarget() {
+      const scrollTop = window.pageYOffset || document.documentElement.scrollTop || (document.body ? document.body.scrollTop : 0) || 0;
+      targetProgress = clamp01(scrollTop / getMaxScroll());
+    }
+    window.addEventListener('scroll', updateScrollTarget, { passive: true });
+    updateScrollTarget();
+
+    // پشتیبانی از کشیدن صفحه با موس در دسکتاپ (مشابه لمس موبایل)
+    (function enableDesktopDragScroll() {
+      let isDragging = false;
+      let lastClientY = 0;
+
+      window.addEventListener('mousedown', (e) => {
+        if (e.button !== 0) return;
+        if (e.target.closest('button, a, input, textarea, .final-card, .modal-panel')) return;
+        isDragging = true;
+        lastClientY = e.clientY;
+      });
+
+      window.addEventListener('mousemove', (e) => {
+        if (!isDragging) return;
+        const dy = lastClientY - e.clientY;
+        lastClientY = e.clientY;
+        if (Math.abs(dy) > 0) {
+          window.scrollBy(0, dy * 1.35);
+        }
+      });
+
+      window.addEventListener('mouseup', () => { isDragging = false; });
+      window.addEventListener('mouseleave', () => { isDragging = false; });
+    })();
+
+    function drawPearlSilkBackground(p, t) {
+      const grad = ctx.createLinearGradient(0, height, 0, 0);
+      grad.addColorStop(0, '#FDFBF7');
+      grad.addColorStop(0.5, '#F8F1E3');
+      grad.addColorStop(1, '#FFFFFF');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, width, height);
+
+      for (let i = 0; i < 3; i++) {
+        ctx.beginPath();
+        const baseY = height * (0.28 + i * 0.26) - p * height * 0.13;
+        ctx.moveTo(0, height);
+        for (let x = 0; x <= width + 32; x += 32) {
+          const wave = Math.sin(x * 0.005 + t * (0.44 + i * 0.12) + i * 2.1) * 26;
+          ctx.lineTo(x, baseY + wave);
+        }
+        ctx.lineTo(width, height);
+        ctx.closePath();
+
+        const silkGrad = ctx.createLinearGradient(0, baseY - 32, 0, height);
+        silkGrad.addColorStop(0, i === 1 ? 'rgba(232, 206, 140, 0.21)' : 'rgba(247, 240, 226, 0.56)');
+        silkGrad.addColorStop(1, 'rgba(253, 251, 247, 0)');
+        ctx.fillStyle = silkGrad;
+        ctx.fill();
+      }
+    }
+
+    // مختصات صعودی دو خط نور طلایی از پایین صفحه به سمت بالا:
+    // ۱. صحنه ۱: دو مسیر مجزا در چپ و راست
+    // ۲. صحنه ۲: تلاقی و درهم‌تنیدگی در مرکز صفحه
+    // ۳. صحنه ۳: صعود مارپیچی دوگانه در اطراف قاب طاقی عکس مشترک
+    // ۴. صحنه ۴: همگرایی در بالای مرکز و تبدیل به حلقه نورانی کارت دعوت
+    function getStreamPoint(u, side, t) {
+      const y = height + 24 - u * (height * 1.12);
+      const cx = width * 0.5;
+      const maxSpread = Math.min(width * 0.36, 165);
+
+      let xOffset = 0;
+      if (u < 0.40) {
+        const k = u / 0.40;
+        const ease = Math.cos(k * Math.PI * 0.5);
+        xOffset = side * maxSpread * ease + Math.sin(u * 9 + t * 1.35) * 6 * side;
+      } else if (u < 0.82) {
+        const k = (u - 0.40) / 0.42;
+        const helixAmp = Math.min(width * 0.20, 82) * Math.sin(k * Math.PI);
+        xOffset = Math.sin(k * Math.PI * 3.6 + (side === 1 ? 0 : Math.PI) + t * 1.05) * helixAmp;
+      } else {
+        const k = (u - 0.82) / 0.18;
+        xOffset = side * (1 - k) * 6;
+      }
+      return { x: cx + xOffset, y };
+    }
+
+    function drawGoldenStream(side, maxU, fadeAlpha, t) {
+      if (maxU <= 0.01) return;
+      const steps = 68;
+      const pts = new Array(steps + 1);
+      for (let i = 0; i <= steps; i++) {
+        pts[i] = getStreamPoint((i / steps) * maxU, side, t);
+      }
+
+      ctx.save();
+      ctx.globalAlpha = fadeAlpha;
+
+      // هاله بیرونی نور طلایی
+      ctx.beginPath();
+      ctx.moveTo(pts[0].x, pts[0].y);
+      for (let i = 1; i <= steps; i++) ctx.lineTo(pts[i].x, pts[i].y);
+      ctx.strokeStyle = 'rgba(232, 206, 140, 0.38)';
+      ctx.lineWidth = 13;
+      ctx.lineCap = 'round';
+      ctx.stroke();
+
+      // هسته درخشان طلایی متالیک
+      const head = pts[steps];
+      const tail = pts[0];
+      const coreGrad = ctx.createLinearGradient(tail.x, tail.y, head.x, head.y);
+      coreGrad.addColorStop(0, 'rgba(200, 162, 83, 0.08)');
+      coreGrad.addColorStop(0.5, 'rgba(212, 175, 55, 0.92)');
+      coreGrad.addColorStop(1, 'rgba(154, 116, 43, 1)');
+
+      ctx.beginPath();
+      ctx.moveTo(pts[0].x, pts[0].y);
+      for (let i = 1; i <= steps; i++) ctx.lineTo(pts[i].x, pts[i].y);
+      ctx.strokeStyle = coreGrad;
+      ctx.lineWidth = 3.2;
+      ctx.stroke();
+
+      // نقطه نورانی پیشرو در نوک خط نور در حال صعود
+      const tipGlow = ctx.createRadialGradient(head.x, head.y, 0, head.x, head.y, 20);
+      tipGlow.addColorStop(0, 'rgba(255, 255, 255, 1)');
+      tipGlow.addColorStop(0.35, 'rgba(212, 175, 55, 0.82)');
+      tipGlow.addColorStop(1, 'rgba(212, 175, 55, 0)');
+      ctx.fillStyle = tipGlow;
+      ctx.beginPath();
+      ctx.arc(head.x, head.y, 20, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.restore();
+    }
+
+    // رسم حلقه نورانی طلایی در صحنه ۴ (تبدیل خطوط نور به حلقه نورانی دور کارت نهایی)
+    function drawLuminousHaloRing(haloP, t) {
+      if (haloP <= 0) return;
+      const cx = width * 0.5;
+      const cy = height * 0.51;
+      const baseR = Math.min(width * 0.46, 232) * (0.88 + 0.12 * haloP);
+      const sweep = haloP * Math.PI;
+
+      ctx.save();
+
+      // درخشش محیطی حلقه نورانی
+      const aura = ctx.createRadialGradient(cx, cy, baseR * 0.72, cx, cy, baseR * 1.24);
+      aura.addColorStop(0, 'rgba(212, 175, 55, 0)');
+      aura.addColorStop(0.55, `rgba(232, 206, 140, ${0.26 * haloP})`);
+      aura.addColorStop(1, 'rgba(212, 175, 55, 0)');
+      ctx.fillStyle = aura;
+      ctx.beginPath();
+      ctx.arc(cx, cy, baseR * 1.24, 0, Math.PI * 2);
+      ctx.fill();
+
+      // دو کمان طلایی که از پایین و بالا به هم می‌رسند و حلقه نورانی کامل را می‌سازند
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = `rgba(232, 206, 140, ${0.42 * haloP})`;
+      ctx.lineWidth = 10;
+      ctx.beginPath();
+      ctx.arc(cx, cy, baseR, -Math.PI / 2 - sweep, -Math.PI / 2 + sweep);
+      ctx.stroke();
+
+      ctx.strokeStyle = `rgba(200, 162, 83, ${0.72 * haloP})`;
+      ctx.lineWidth = 2.6;
+      ctx.beginPath();
+      ctx.arc(cx, cy, baseR, -Math.PI / 2 - sweep, -Math.PI / 2 + sweep);
+      ctx.stroke();
+
+      // حلقه ظریف چرخان بیرونی با ذرات نور طلایی
+      if (haloP > 0.35) {
+        const subAlpha = rangeProgress(haloP, 0.35, 1);
+        ctx.strokeStyle = `rgba(212, 175, 55, ${0.30 * subAlpha})`;
+        ctx.lineWidth = 1.2;
+        ctx.setLineDash([6, 9]);
+        ctx.beginPath();
+        ctx.arc(cx, cy, baseR + 13, t * 0.14, t * 0.14 + Math.PI * 2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        for (let k = 0; k < 6; k++) {
+          const ang = t * 0.35 + (k * Math.PI) / 3;
+          const sx = cx + Math.cos(ang) * baseR;
+          const sy = cy + Math.sin(ang) * baseR;
+          const sp = ctx.createRadialGradient(sx, sy, 0, sx, sy, 9);
+          sp.addColorStop(0, `rgba(255, 255, 255, ${0.95 * subAlpha})`);
+          sp.addColorStop(0.45, `rgba(212, 175, 55, ${0.7 * subAlpha})`);
+          sp.addColorStop(1, 'rgba(212, 175, 55, 0)');
+          ctx.fillStyle = sp;
+          ctx.beginPath();
+          ctx.arc(sx, sy, 9, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      ctx.restore();
+    }
+
+    function renderCanvas(p, t) {
+      drawPearlSilkBackground(p, t);
+
+      const scrollDelta = (targetProgress - smoothProgress) * 0.085;
+
+      // ۱. ذرات طلایی صعودی
+      for (let i = 0; i < goldDust.length; i++) {
+        const pt = goldDust[i];
+        pt.y -= pt.speedY + scrollDelta;
+        if (pt.y < -0.04) { pt.y = 1.04; pt.x = Math.random(); }
+        else if (pt.y > 1.04) { pt.y = -0.04; }
+        const alpha = 0.24 + 0.44 * Math.sin(t * 1.9 + pt.phase);
+        ctx.fillStyle = `rgba(200, 162, 83, ${alpha.toFixed(2)})`;
+        ctx.beginPath();
+        ctx.arc(pt.x * width, pt.y * height, pt.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // ۲. گلبرگ‌های سفید شناور (رندر فوق‌سریع با اسپرایت پیش‌ساخته)
+      for (let i = 0; i < whitePetals.length; i++) {
+        const pt = whitePetals[i];
+        pt.y -= pt.speedY + scrollDelta * 1.25;
+        pt.angle += pt.spin;
+        if (pt.y < -0.08) { pt.y = 1.08; pt.x = Math.random(); }
+        else if (pt.y > 1.08) { pt.y = -0.08; }
+
+        const px = pt.x * width + Math.sin(t * 0.88 + pt.swayPhase) * 17;
+        const py = pt.y * height;
+        const drawSize = 64 * pt.scale;
+
+        ctx.save();
+        ctx.translate(px, py);
+        ctx.rotate(pt.angle);
+        ctx.drawImage(petalSprite, -drawSize * 0.5, -drawSize * 0.5, drawSize, drawSize);
+        ctx.restore();
+      }
+
+      // ۳. دو خط نور طلایی صعودی از پایین به بالا
+      const streamRise = 0.04 + 0.96 * rangeProgress(p, 0.02, 0.83);
+      const streamFade = 1 - rangeProgress(p, 0.80, 0.92);
+      if (streamFade > 0.01) {
+        drawGoldenStream(-1, streamRise, streamFade, t);
+        drawGoldenStream(1, streamRise, streamFade, t);
+      }
+
+      // ۴. درخشش لحظه تلاقی دو خط نور و ظهور حلقه‌های ازدواج (صحنه ۲)
+      const intersectP = rangeProgress(p, 0.35, 0.57);
+      if (intersectP > 0 && intersectP < 1) {
+        const burstAlpha = Math.sin(intersectP * Math.PI);
+        const radius = 36 + intersectP * 175;
+        const by = height * 0.5;
+
+        ctx.save();
+        const burst = ctx.createRadialGradient(width * 0.5, by, 0, width * 0.5, by, radius * 0.9);
+        burst.addColorStop(0, `rgba(255, 252, 240, ${0.9 * burstAlpha})`);
+        burst.addColorStop(0.45, `rgba(212, 175, 55, ${0.32 * burstAlpha})`);
+        burst.addColorStop(1, 'rgba(212, 175, 55, 0)');
+        ctx.fillStyle = burst;
+        ctx.beginPath();
+        ctx.arc(width * 0.5, by, radius * 0.9, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.strokeStyle = `rgba(200, 162, 83, ${0.45 * burstAlpha})`;
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.arc(width * 0.5, by, radius, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // ۵. تبدیل به حلقه نورانی طلایی در صحنه ۴
+      const haloP = rangeProgress(p, 0.75, 0.91);
+      drawLuminousHaloRing(haloP, t);
+    }
+
+    // همگام‌سازی ۶۰ فریم صحنه‌های DOM با GPU بدون استفاده از فیلتر بلور سنگین
+    const stage0 = document.getElementById('stage0');
+    const stage1 = document.getElementById('stage1');
+    const stage2 = document.getElementById('stage2');
+    const stage3 = document.getElementById('stage3');
+    const finalCardLayer = document.getElementById('finalCardLayer');
+    const progressBarFill = document.getElementById('progressBarFill');
+    const progressPercent = document.getElementById('progressPercent');
+
+    function setLayerTransition(el, alpha, yOffset, scale) {
+      if (alpha <= 0.004) {
+        if (el.style.visibility !== 'hidden') {
+          el.style.opacity = '0';
+          el.style.visibility = 'hidden';
+        }
+        return;
+      }
+      if (el.style.visibility !== 'visible') {
+        el.style.visibility = 'visible';
+      }
+      el.style.opacity = alpha.toFixed(3);
+      el.style.transform = `translate3d(0, ${yOffset.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
+    }
+
+    function computeStageAlpha(p, inStart, inEnd, outStart, outEnd) {
+      if (p < inStart || p > outEnd) return 0;
+      if (p < inEnd) return rangeProgress(p, inStart, inEnd);
+      if (p > outStart) return 1 - rangeProgress(p, outStart, outEnd);
+      return 1;
+    }
+
+    function updateStagesDOM(p) {
+      // صحنه افتتاحیه (۰٪ تا ۱۱٪)
+      const a0 = 1 - rangeProgress(p, 0.02, 0.11);
+      setLayerTransition(stage0, a0, -(1 - a0) * 26, 0.97 + a0 * 0.03);
+
+      // صحنه ۱: کودکی (۱۱٪ تا ۳۶٪)
+      const a1 = computeStageAlpha(p, 0.11, 0.17, 0.30, 0.36);
+      const y1 = p < 0.24 ? (1 - a1) * 26 : -(1 - a1) * 24;
+      setLayerTransition(stage1, a1, y1, 0.96 + a1 * 0.04);
+
+      // صحنه ۲: تلاقی و حلقه‌های ازدواج (۳۶٪ تا ۵۶٪)
+      const a2 = computeStageAlpha(p, 0.36, 0.42, 0.50, 0.56);
+      const y2 = p < 0.46 ? (1 - a2) * 24 : -(1 - a2) * 22;
+      setLayerTransition(stage2, a2, y2, 0.96 + a2 * 0.04);
+
+      // صحنه ۳: قاب طاقی عکس مشترک (۵۶٪ تا ۷۷٪)
+      const a3 = computeStageAlpha(p, 0.56, 0.62, 0.71, 0.77);
+      const y3 = p < 0.66 ? (1 - a3) * 24 : -(1 - a3) * 22;
+      setLayerTransition(stage3, a3, y3, 0.96 + a3 * 0.04);
+
+      // صحنه ۴: کارت نهایی دعوت‌نامه (۷۷٪ تا ۱۰۰٪)
+      const a4 = rangeProgress(p, 0.77, 0.86);
+      setLayerTransition(finalCardLayer, a4, (1 - a4) * 26, 0.96 + a4 * 0.04);
+      finalCardLayer.classList.toggle('interactive', a4 > 0.72);
+
+      const pct = Math.round(p * 100);
+      progressBarFill.style.height = `${Math.max(4, pct)}%`;
+      progressPercent.textContent = `${toPersianDigits(pct, 0)}٪`;
+    }
+
+    function animationLoop() {
+      if (!document.hidden) {
+        updateScrollTarget();
+        animTime += 0.016;
+        smoothProgress += (targetProgress - smoothProgress) * 0.095;
+        if (Math.abs(targetProgress - smoothProgress) < 0.0001) {
+          smoothProgress = targetProgress;
+        }
+        renderCanvas(smoothProgress, animTime);
+        updateStagesDOM(smoothProgress);
+      }
+      requestAnimationFrame(animationLoop);
+    }
+
+    function scrollToFirstScene() {
+      window.scrollTo({ top: getMaxScroll() * 0.22, behavior: 'smooth' });
+    }
+
+    function replayStory() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // ۵. دانلود فایل تقویم استاندارد (.ics) سازگار با iOS و Android
+    // =========================================================================
+    function formatICSDateUTC(ms) {
+      const d = new Date(ms);
+      return d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+    }
+
+    function escapeICSText(str) {
+      return String(str || '').replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
+    }
+
+    function downloadCalendarICS() {
+      const startMs = targetTimestamp;
+      const durationMs = (CONFIG.durationHours || 4) * 3600000;
+      const endMs = startMs + durationMs;
+      const coupleNames = getCoupleFullName();
+
+      const icsLines = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Wedding Digital Invitation//FA',
+        'CALSCALE:GREGORIAN',
+        'METHOD:PUBLISH',
+        'BEGIN:VEVENT',
+        `UID:aghde-14051010-${Date.now()}@invitation.local`,
+        `DTSTAMP:${formatICSDateUTC(Date.now())}`,
+        `DTSTART:${formatICSDateUTC(startMs)}`,
+        `DTEND:${formatICSDateUTC(endMs)}`,
+        `SUMMARY:${escapeICSText(`${CONFIG.eventTitle} ${coupleNames}`)}`,
+        `DESCRIPTION:${escapeICSText(`${CONFIG.dateText} (${CONFIG.timeText}) - ${CONFIG.invitationText}`)}`,
+        `LOCATION:${escapeICSText(`${CONFIG.venueName} - ${CONFIG.address}`)}`,
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+
+      const blob = new Blob([icsLines], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'invitation-1405-10-10.ics';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+
+      showToast('رویداد مراسم برای افزودن به تقویم آماده شد');
+    }
+
+    // =========================================================================
+    // ۶. دفتر یادگاری و پیام تبریک مهمانان
+    // =========================================================================
+    const WISHES_STORAGE_KEY = 'wedding_1405_10_10_wishes';
+    let wishes = [];
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, ch => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      }[ch]));
+    }
+
+    function loadWishes() {
+      try {
+        const raw = localStorage.getItem(WISHES_STORAGE_KEY);
+        wishes = raw ? JSON.parse(raw) : [...CONFIG.guestbook.defaultWishes];
+      } catch (_) {
+        wishes = [...CONFIG.guestbook.defaultWishes];
+      }
+      renderWishes();
+    }
+
+    function renderWishes() {
+      const list = document.getElementById('wishesList');
+      if (!wishes.length) {
+        list.innerHTML = '';
+        return;
+      }
+      list.innerHTML = wishes.map(item => `
+        <div class="wish-item">
+          <div style="font-size: 0.72rem; font-weight: 800; color: var(--gold-deep);">${escapeHtml(item.name)}</div>
+          <p style="margin: 0.25rem 0 0 0; font-size: 0.75rem; color: var(--espresso); line-height: 1.65;">${escapeHtml(item.text)}</p>
+        </div>
+      `).join('');
+    }
+
+    function openGuestbookModal() {
+      loadWishes();
+      document.getElementById('guestbookModal').classList.add('open');
+    }
+
+    function closeGuestbookModal() {
+      document.getElementById('guestbookModal').classList.remove('open');
+    }
+
+    function handleBackdropClick(e) {
+      if (e.target.id === 'guestbookModal') {
+        closeGuestbookModal();
+      }
+    }
+
+    async function submitWish(e) {
+      e.preventDefault();
+      const nameInput = document.getElementById('wishName');
+      const textInput = document.getElementById('wishText');
+      const submitBtn = document.getElementById('wishSubmitBtn');
+
+      const name = nameInput.value.trim();
+      const text = textInput.value.trim();
+      if (!name || !text) return;
+
+      const entry = { name, text, createdAt: new Date().toISOString() };
+      wishes.unshift(entry);
+
+      try {
+        localStorage.setItem(WISHES_STORAGE_KEY, JSON.stringify(wishes));
+      } catch (_) {}
+
+      // ارسال اختیاری به Webhook در صورت تنظیم شدن در CONFIG
+      if (CONFIG.guestbook.webhookUrl && CONFIG.guestbook.webhookUrl.trim()) {
+        submitBtn.disabled = true;
+        try {
+          await fetch(CONFIG.guestbook.webhookUrl.trim(), {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify(entry)
+          });
+        } catch (_) {
+          // ذخیره محلی انجام شده است، از بروز خطای مزاحم جلوگیری می‌شود
+        } finally {
+          submitBtn.disabled = false;
+        }
+      }
+
+      renderWishes();
+      document.getElementById('guestbookForm').reset();
+      showToast(`سپاس ${name} عزیز، پیام تبریک شما ثبت شد`);
+    }
+
+    // =========================================================================
+    // ۷. اعلان شناور (Toast) و راه‌اندازی اولیه
+    // =========================================================================
+    let toastTimer = null;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('visible');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        t.classList.remove('visible');
+      }, 3200);
+    }
+
+    applyConfig();
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+    loadWishes();
+    requestAnimationFrame(animationLoop);
+  </script>
+</body>
+</html>
