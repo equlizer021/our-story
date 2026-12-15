@@ -745,22 +745,24 @@
       box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.15);
     }
 
-    .wishes-scroll {
-      overflow-y: auto;
-      overscroll-behavior: contain;
-      max-height: 180px;
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-      border-top: 1px solid rgba(200, 162, 83, 0.22);
-      padding-top: 0.75rem;
-    }
-    .wish-item {
-      padding: 0.68rem 0.85rem;
-      border-radius: 0.95rem;
-      background: rgba(255, 255, 255, 0.88);
-      border: 1px solid rgba(200, 162, 83, 0.22);
+    .thank-you-box {
+      display: none;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.8rem 0.95rem;
+      border-radius: 1rem;
+      background: linear-gradient(135deg, rgba(247, 240, 226, 0.92) 0%, rgba(255, 255, 255, 0.96) 100%);
+      border: 1px solid rgba(212, 175, 55, 0.48);
+      box-shadow: 0 6px 18px rgba(154, 116, 43, 0.10);
       text-align: right;
+      animation: fadeSlideIn 0.35s ease forwards;
+    }
+    .thank-you-box.visible {
+      display: flex;
+    }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translate3d(0, 6px, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
     }
 
     /* اعلان شناور (Toast) */
@@ -1168,10 +1170,11 @@
         <button type="button" onclick="closeGuestbookModal()" style="width: 30px; height: 30px; border-radius: 9999px; border: 1px solid rgba(200,162,83,0.3); background: var(--champagne); color: var(--espresso); cursor: pointer; font-size: 0.8rem; display: flex; align-items: center; justify-content: center;" aria-label="بستن">✕</button>
       </div>
 
-      <form id="guestbookForm" onsubmit="submitWish(event)" style="display: flex; flex-direction: column; gap: 0.6rem;">
+      <form id="guestbookForm" onsubmit="submitWish(event)" style="display: flex; flex-direction: column; gap: 0.65rem;">
         <input
           type="text"
           id="wishName"
+          name="name"
           required
           maxlength="60"
           placeholder="نام و نام خانوادگی شما"
@@ -1179,19 +1182,29 @@
         />
         <textarea
           id="wishText"
+          name="message"
           rows="3"
           required
-          maxlength="350"
+          maxlength="500"
           placeholder="پیام تبریک و آرزوی شما برای عروس و داماد..."
           class="form-input"
           style="resize: none;"
         ></textarea>
-        <button type="submit" id="wishSubmitBtn" class="gold-btn" style="width: 100%; padding: 0.72rem; border-radius: 0.85rem; font-size: 0.8rem; font-weight: 700;">
+        <button type="submit" id="wishSubmitBtn" class="gold-btn" style="width: 100%; padding: 0.74rem; border-radius: 0.85rem; font-size: 0.8rem; font-weight: 700;">
           ثبت پیام یادگاری
         </button>
       </form>
 
-      <div id="wishesList" class="wishes-scroll"></div>
+      <div id="wishThankYou" class="thank-you-box" role="status" aria-live="polite">
+        <div style="width: 32px; height: 32px; border-radius: 9999px; background: linear-gradient(135deg, #E8CE8C, #C8A253); color: #FFFFFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 3px 10px rgba(200,162,83,0.3);">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+        </div>
+        <div style="font-size: 0.76rem; font-weight: 700; color: var(--espresso); line-height: 1.65;">
+          پیام زیبای شما با موفقیت برای عروس و داماد ثبت شد
+        </div>
+      </div>
     </div>
   </div>
 
@@ -1248,16 +1261,9 @@
         enableSoftPianoFallback: true
       },
 
-      // تنظیمات دفتر یادگاری مهمانان
+      // تنظیمات دفتر یادگاری مهمانان (ارسال مستقیم و خصوصی به Google Apps Script)
       guestbook: {
-        // اختیاری: اگر لینک Webhook (مثل Formspree یا Google Apps Script) دارید اینجا قرار دهید تا پیام‌ها آنلاین هم ارسال شوند
-        webhookUrl: '',
-        defaultWishes: [
-          {
-            name: 'خانواده و دوستان',
-            text: 'پیوندتان مبارک و پر از عشق، آرامش و خوشبختی ابدی باد.'
-          }
-        ]
+        scriptUrl: 'https://script.google.com/macros/s/AKfycbxS4wJpbId7j91oO0BSbeYyNuF-OONPQILndnj5Mmw_BLeY7BKfw-YIeOD2GpLWXmay/exec'
       }
     };
 
@@ -1957,47 +1963,11 @@
     }
 
     // =========================================================================
-    // ۶. دفتر یادگاری و پیام تبریک مهمانان
+    // ۶. دفتر یادگاری و پیام تبریک مهمانان (ارسال خصوصی بدون نمایش پیام‌های قبلی)
     // =========================================================================
-    const WISHES_STORAGE_KEY = 'wedding_1405_10_10_wishes';
-    let wishes = [];
-
-    function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, ch => ({
-        '&': '&amp;',
-        '<': '&lt;',
-        '>': '&gt;',
-        '"': '&quot;',
-        "'": '&#39;'
-      }[ch]));
-    }
-
-    function loadWishes() {
-      try {
-        const raw = localStorage.getItem(WISHES_STORAGE_KEY);
-        wishes = raw ? JSON.parse(raw) : [...CONFIG.guestbook.defaultWishes];
-      } catch (_) {
-        wishes = [...CONFIG.guestbook.defaultWishes];
-      }
-      renderWishes();
-    }
-
-    function renderWishes() {
-      const list = document.getElementById('wishesList');
-      if (!wishes.length) {
-        list.innerHTML = '';
-        return;
-      }
-      list.innerHTML = wishes.map(item => `
-        <div class="wish-item">
-          <div style="font-size: 0.72rem; font-weight: 800; color: var(--gold-deep);">${escapeHtml(item.name)}</div>
-          <p style="margin: 0.25rem 0 0 0; font-size: 0.75rem; color: var(--espresso); line-height: 1.65;">${escapeHtml(item.text)}</p>
-        </div>
-      `).join('');
-    }
-
     function openGuestbookModal() {
-      loadWishes();
+      const thankYouBox = document.getElementById('wishThankYou');
+      if (thankYouBox) thankYouBox.classList.remove('visible');
       document.getElementById('guestbookModal').classList.add('open');
     }
 
@@ -2013,40 +1983,43 @@
 
     async function submitWish(e) {
       e.preventDefault();
+      const form = document.getElementById('guestbookForm');
       const nameInput = document.getElementById('wishName');
       const textInput = document.getElementById('wishText');
       const submitBtn = document.getElementById('wishSubmitBtn');
+      const thankYouBox = document.getElementById('wishThankYou');
 
       const name = nameInput.value.trim();
-      const text = textInput.value.trim();
-      if (!name || !text) return;
+      const message = textInput.value.trim();
+      if (!name || !message) return;
 
-      const entry = { name, text, createdAt: new Date().toISOString() };
-      wishes.unshift(entry);
+      if (thankYouBox) thankYouBox.classList.remove('visible');
+
+      submitBtn.disabled = true;
+      submitBtn.style.opacity = '0.75';
+      submitBtn.textContent = 'در حال ارسال...';
 
       try {
-        localStorage.setItem(WISHES_STORAGE_KEY, JSON.stringify(wishes));
-      } catch (_) {}
+        const formData = new FormData();
+        formData.append('name', name);
+        formData.append('message', message);
 
-      // ارسال اختیاری به Webhook در صورت تنظیم شدن در CONFIG
-      if (CONFIG.guestbook.webhookUrl && CONFIG.guestbook.webhookUrl.trim()) {
-        submitBtn.disabled = true;
-        try {
-          await fetch(CONFIG.guestbook.webhookUrl.trim(), {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-            body: JSON.stringify(entry)
-          });
-        } catch (_) {
-          // ذخیره محلی انجام شده است، از بروز خطای مزاحم جلوگیری می‌شود
-        } finally {
-          submitBtn.disabled = false;
-        }
+        await fetch(CONFIG.guestbook.scriptUrl, {
+          method: 'POST',
+          mode: 'no-cors',
+          body: formData
+        });
+
+        form.reset();
+        if (thankYouBox) thankYouBox.classList.add('visible');
+        showToast('پیام زیبای شما با موفقیت برای عروس و داماد ثبت شد');
+      } catch (_) {
+        showToast('خطا در ارسال پیام؛ لطفاً اتصال اینترنت را بررسی کنید');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.style.opacity = '1';
+        submitBtn.textContent = 'ثبت پیام یادگاری';
       }
-
-      renderWishes();
-      document.getElementById('guestbookForm').reset();
-      showToast(`سپاس ${name} عزیز، پیام تبریک شما ثبت شد`);
     }
 
     // =========================================================================
@@ -2060,13 +2033,12 @@
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => {
         t.classList.remove('visible');
-      }, 3200);
+      }, 3600);
     }
 
     applyConfig();
     updateCountdown();
     setInterval(updateCountdown, 1000);
-    loadWishes();
     requestAnimationFrame(animationLoop);
   </script>
 </body>
