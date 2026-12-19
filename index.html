@@ -800,7 +800,7 @@
 <body>
 
   <!-- موزیک پس‌زمینه محلی (در صورت وجود music.mp3 پخش می‌شود و در غیر این صورت بدون خطا ادامه می‌دهد) -->
-  <audio id="bgAudio" preload="none" loop></audio>
+  <audio id="bgAudio" src="./music.mp3" preload="auto" loop></audio>
 
   <!-- بوم تمام‌صفحه رندر ۶۰ فریم (ابریشم مرواریدی، گلبرگ‌های سفید و تلاقی دو خط نور طلایی صعودی) -->
   <canvas id="liquidCanvas"></canvas>
@@ -1036,7 +1036,7 @@
 
         <!-- نام عروس و داماد و متن دعوت‌نامه -->
         <div>
-          <h2 id="cardCoupleNames" class="font-poetic couple-names-heading gold-text">علی و سارا</h2>
+          <h2 id="cardCoupleNames" class="font-poetic couple-names-heading gold-text">مجید و یگانه</h2>
           <p id="cardInvitationText" class="invitation-prose">
             با افتخار، چشم‌انتظار حضور گرم شما در جشن پیوندمان هستیم
           </p>
@@ -1089,19 +1089,19 @@
               </svg>
             </div>
             <div style="flex: 1; min-width: 0;">
-              <div id="cardVenueName" style="font-size: 0.72rem; font-weight: 800; color: var(--gold-deep);">مکان برگزاری مراسم</div>
+              <div id="cardVenueName" style="font-size: 0.75rem; font-weight: 800; color: var(--gold-deep);">تالار ماندگار</div>
               <div id="cardAddress" style="font-size: 0.74rem; font-weight: 500; color: var(--espresso); line-height: 1.65; margin-top: 0.1rem;">
-                آدرس دقیق مراسم
+                کنار دیزی‌سرای سعیدی
               </div>
             </div>
           </div>
 
-          <div class="nav-apps-grid">
-            <a id="btnNeshan" href="#" target="_blank" rel="noopener noreferrer" onclick="openNavigation(event, 'neshan')" class="outline-gold-btn nav-chip">
-              <svg width="13" height="13" style="color: var(--gold-deep);" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <div id="navAppsGrid" class="nav-apps-grid">
+            <a id="btnNeshan" href="https://nshn.ir/68Qb1OcZPJBP_T" target="_blank" rel="noopener noreferrer" onclick="openNavigation(event, 'neshan')" class="outline-gold-btn nav-chip">
+              <svg width="14" height="14" style="color: var(--gold-deep);" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
               </svg>
-              <span>نشان</span>
+              <span id="labelNeshan">مسیریابی در نشان</span>
             </a>
             <a id="btnBalad" href="#" target="_blank" rel="noopener noreferrer" onclick="openNavigation(event, 'balad')" class="outline-gold-btn nav-chip">
               <svg width="13" height="13" style="color: var(--gold-deep);" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -1218,8 +1218,8 @@
     // =========================================================================
     const CONFIG = {
       // نام داماد و عروس (یا عنوان نمایشی زوج)
-      groomName: 'علی',
-      brideName: 'سارا',
+      groomName: 'مجید',
+      brideName: 'یگانه',
       coupleDisplayName: '', // در صورت خالی بودن، به‌صورت خودکار «نام داماد و نام عروس» نمایش داده می‌شود
 
       // عنوان و متن دعوت‌نامه
@@ -1235,12 +1235,12 @@
       durationHours: 4,
 
       // اطلاعات مکان و لینک‌های مسیریابی
-      venueName: 'مکان برگزاری مراسم',
-      address: 'تهران، زعفرانیه، خیابان مقدس اردبیلی، تالار پذیرایی (آدرس دقیق مراسم)',
+      venueName: 'تالار ماندگار',
+      address: 'کنار دیزی‌سرای سعیدی',
       locations: {
-        neshan: 'https://nshn.ir/',             // لینک مسیریاب نشان
-        balad: 'https://balad.ir/',             // لینک مسیریاب بلد
-        googleMaps: 'https://maps.google.com/'  // لینک گوگل مپ
+        neshan: 'https://nshn.ir/68Qb1OcZPJBP_T', // لینک مسیریاب نشان
+        balad: '',                                // اختیاری: لینک مسیریاب بلد
+        googleMaps: ''                            // اختیاری: لینک گوگل مپ
       },
 
       // جملات شاعرانه صحنه‌های داستان
@@ -1254,10 +1254,11 @@
         coupleCaption: 'و امروز، آغاز یک زندگی ابدی در کنار هم'
       },
 
-      // تنظیمات موزیک پس‌زمینه
+      // تنظیمات موزیک پس‌زمینه (فایل music.mp3 دقیقاً از بخش مناسب و اصلی آهنگ برش خورده است)
       music: {
-        file: './music.mp3',   // اگر فایل music.mp3 در پوشه باشد پخش می‌شود؛ اگر نباشد بدون هیچ خطایی ملودی ملایم جایگزین فعال می‌شود
-        volume: 0.75,
+        file: './music.mp3',
+        startTime: 0,
+        volume: 0.78,
         enableSoftPianoFallback: true
       },
 
@@ -1305,11 +1306,27 @@
         { id: 'btnBalad', key: 'balad' },
         { id: 'btnGoogleMaps', key: 'googleMaps' }
       ];
+      let activeNavCount = 0;
       navMap.forEach(({ id, key }) => {
         const el = document.getElementById(id);
         const url = (CONFIG.locations && CONFIG.locations[key] || '').trim();
-        el.href = url || '#';
+        if (url) {
+          el.href = url;
+          el.style.display = 'inline-flex';
+          activeNavCount++;
+        } else {
+          el.href = '#';
+          el.style.display = 'none';
+        }
       });
+      const navGrid = document.getElementById('navAppsGrid');
+      const neshanLbl = document.getElementById('labelNeshan');
+      if (navGrid) {
+        navGrid.style.gridTemplateColumns = `repeat(${Math.max(1, activeNavCount)}, 1fr)`;
+      }
+      if (neshanLbl) {
+        neshanLbl.textContent = activeNavCount === 1 ? 'مسیریابی در نشان' : 'نشان';
+      }
     }
 
     function openNavigation(e, providerKey) {
@@ -1355,10 +1372,22 @@
     // =========================================================================
     const bgAudio = document.getElementById('bgAudio');
     let musicPlaying = false;
+    let hasUserManuallyToggled = false;
     let mp3Checked = false;
     let mp3Available = false;
     let fallbackAudioCtx = null;
     let fallbackTimer = null;
+
+    function prepareAudioSource() {
+      const targetSrc = CONFIG.music.file || './music.mp3';
+      if (!bgAudio.getAttribute('src')) {
+        bgAudio.src = targetSrc;
+      }
+      bgAudio.volume = typeof CONFIG.music.volume === 'number' ? CONFIG.music.volume : 0.78;
+      if (CONFIG.music.startTime > 0 && bgAudio.currentTime < CONFIG.music.startTime) {
+        try { bgAudio.currentTime = CONFIG.music.startTime; } catch (_) {}
+      }
+    }
 
     function syncMusicUI(playing) {
       const dots = [document.getElementById('floatingSoundDot'), document.getElementById('cardSoundDot')];
@@ -1425,6 +1454,8 @@
     }
 
     function toggleMusic() {
+      hasUserManuallyToggled = true;
+
       if (musicPlaying) {
         musicPlaying = false;
         try { bgAudio.pause(); } catch (_) {}
@@ -1443,11 +1474,7 @@
       }
 
       try {
-        if (!bgAudio.getAttribute('src')) {
-          bgAudio.src = CONFIG.music.file || './music.mp3';
-        }
-        bgAudio.volume = typeof CONFIG.music.volume === 'number' ? CONFIG.music.volume : 0.75;
-
+        prepareAudioSource();
         const playPromise = bgAudio.play();
         if (playPromise !== undefined) {
           playPromise
@@ -1467,6 +1494,46 @@
         if (musicPlaying) startFallbackPiano();
       }
     }
+
+    // شروع خودکار و نرم موزیک با اولین لمس یا کلیک مهمان در صفحه (در صورت اجازه مرورگر)
+    (function setupFirstInteractionMusic() {
+      function tryAutoStart(e) {
+        if (hasUserManuallyToggled || musicPlaying) {
+          cleanup();
+          return;
+        }
+        if (e.target && e.target.closest && e.target.closest('#floatingMusicBtn, #cardMusicBtn')) {
+          return;
+        }
+        try {
+          prepareAudioSource();
+          const p = bgAudio.play();
+          if (p !== undefined) {
+            p.then(() => {
+              if (hasUserManuallyToggled) {
+                try { bgAudio.pause(); } catch (_) {}
+                return;
+              }
+              mp3Checked = true;
+              mp3Available = true;
+              musicPlaying = true;
+              syncMusicUI(true);
+              cleanup();
+            }).catch(() => {
+              // اگر مرورگر اجازه پخش خودکار نداد، بدون هیچ خطایی منتظر کلیک کاربر می‌ماند
+            });
+          }
+        } catch (_) {}
+      }
+
+      function cleanup() {
+        window.removeEventListener('click', tryAutoStart, true);
+        window.removeEventListener('touchend', tryAutoStart, true);
+      }
+
+      window.addEventListener('click', tryAutoStart, { capture: true, passive: true });
+      window.addEventListener('touchend', tryAutoStart, { capture: true, passive: true });
+    })();
 
     bgAudio.addEventListener('error', () => {
       mp3Checked = true;
