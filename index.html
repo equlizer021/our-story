@@ -112,7 +112,7 @@
     /* مسیر اسکرول برای کنترل صحنه‌های Scrollytelling */
     #scrollTrack {
       position: relative;
-      height: 560vh;
+      height: 460vh;
       width: 100%;
       z-index: 2;
       pointer-events: none;
@@ -435,28 +435,26 @@
       isolation: isolate;
     }
 
-    /* کادربندی دقیق kid1.jpg (کودکی داماد): حذف کامل نوار وضعیت گوشی و میز/قاب تلویزیون */
+    /* کادربندی طبیعی عکس کودکی داماد (kid1.jpeg - نسبت عمودی ۳:۴) */
     .crop-groom-child {
       width: 100%;
       height: 100%;
       display: block;
       object-fit: cover;
-      object-position: 50% 23.5%;
-      transform-origin: 50% 50%;
-      transform: scale(1.78) translate(9.5%, 0%);
+      object-position: 50% 25%;
+      transform: none;
       user-select: none;
       -webkit-user-drag: none;
     }
 
-    /* کادربندی دقیق kid2.jpg (کودکی عروس): حذف کامل حاشیه مشکی و قاب تلویزیون LG */
+    /* کادربندی طبیعی عکس کودکی عروس (kid2.jpeg - نسبت عمودی ۳:۴) */
     .crop-bride-child {
       width: 100%;
       height: 100%;
       display: block;
       object-fit: cover;
-      object-position: 50% 48.6%;
-      transform-origin: 50% 50%;
-      transform: scale(2.55) translate(15%, 0%);
+      object-position: 50% 25%;
+      transform: none;
       user-select: none;
       -webkit-user-drag: none;
     }
@@ -493,7 +491,7 @@
       animation: ringShimmer 3s ease-in-out infinite;
     }
 
-    /* صحنه ۳: قاب طاقی طلایی (Arch) عکس مشترک (couple.jpg) */
+    /* قاب طاقی طلایی (حفظ‌شده برای استایل‌های پایه) */
     .arch-frame {
       position: relative;
       width: 238px;
@@ -576,72 +574,71 @@
       gap: 0.85rem;
     }
 
-    /* قاب ویدیوی داستان عشق (gemini_generated_video (1).mp4) */
-    .story-video-section {
+    /* صحنه ۲: ویدیوی داستان کودکی (برآمده از دو قاب کودکی با هاله طلایی گرم) */
+    .story-video-stage-wrap {
       display: flex;
       flex-direction: column;
-      gap: 0.45rem;
-      text-align: right;
-    }
-    .story-video-header {
-      display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-      padding: 0 0.15rem;
-    }
-    .story-video-title {
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--gold-deep);
-      margin: 0;
-    }
-    .story-video-sub {
-      font-size: 0.65rem;
-      color: var(--espresso-soft);
-      margin: 0;
+      gap: 0.8rem;
+      width: 100%;
+      max-width: 340px;
+      padding: 0 0.5rem;
+      pointer-events: auto;
     }
     .story-video-frame {
       position: relative;
-      width: 100%;
-      max-width: 245px;
-      margin: 0 auto;
+      width: min(268px, 68vw);
+      max-height: 58dvh;
       aspect-ratio: 9 / 16;
-      border-radius: 1.25rem;
+      border-radius: 1.55rem;
+      padding: 5px;
+      background: linear-gradient(145deg, #F6E5BE 0%, #C8A253 48%, #E8CE8C 82%, #9A742B 100%);
+      box-shadow:
+        0 20px 54px rgba(200, 162, 83, 0.32),
+        0 0 0 7px rgba(255, 255, 255, 0.78);
+      transition: transform 0.6s ease, box-shadow 0.6s ease;
+    }
+    .story-video-frame.is-glowing {
+      box-shadow:
+        0 22px 64px rgba(212, 175, 55, 0.52),
+        0 0 38px rgba(232, 206, 140, 0.48),
+        0 0 0 8px rgba(255, 252, 242, 0.86);
+    }
+    .story-video-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 1.28rem;
       overflow: hidden;
-      background: #000000;
-      border: 1.5px solid rgba(200, 162, 83, 0.55);
-      box-shadow: 0 12px 28px rgba(154, 116, 43, 0.18);
+      background: #F4E9D2;
+      -webkit-mask-image: -webkit-radial-gradient(white, black);
+      isolation: isolate;
     }
     .story-video-el {
       width: 100%;
       height: 100%;
       display: block;
       object-fit: cover;
-      background: #000000;
+      background: #F4E9D2;
     }
-    .story-video-btn {
-      position: absolute;
-      bottom: 0.55rem;
-      left: 0.55rem;
-      width: 44px;
-      height: 44px;
+    .story-video-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+    }
+    .story-video-ctrl-btn {
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0.45rem 0.9rem;
       border-radius: 9999px;
-      border: 1px solid rgba(200, 162, 83, 0.55);
-      background: rgba(255, 255, 255, 0.88);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      color: var(--gold-deep);
-      cursor: pointer;
+      font-size: 0.74rem;
+      font-weight: 700;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 4px 12px rgba(58, 50, 41, 0.16);
-      z-index: 2;
-      transition: transform 0.2s ease, background 0.2s ease;
-    }
-    .story-video-btn:active {
-      transform: scale(0.94);
+      gap: 0.35rem;
+      cursor: pointer;
     }
     .story-video-fallback {
       position: absolute;
@@ -658,8 +655,7 @@
       font-size: 0.74rem;
       line-height: 1.7;
     }
-    .story-video-frame.is-fallback .story-video-el,
-    .story-video-frame.is-fallback .story-video-btn {
+    .story-video-frame.is-fallback .story-video-el {
       display: none;
     }
     .story-video-frame.is-fallback .story-video-fallback {
@@ -1122,7 +1118,7 @@
           <div class="medallion-frame">
             <div class="medallion-inner">
               <img
-                src="./kid1.jpg"
+                src="./kid1.jpeg"
                 alt="عکس کودکی مجید"
                 draggable="false"
                 decoding="async"
@@ -1149,7 +1145,7 @@
           <div class="medallion-frame">
             <div class="medallion-inner">
               <img
-                src="./kid2.jpg"
+                src="./kid2.jpeg"
                 alt="عکس کودکی یگانه"
                 draggable="false"
                 decoding="async"
@@ -1175,76 +1171,45 @@
     </section>
 
     <!-- ===================================================================
-         صحنه ۲ (۳۶٪ تا ۵۶٪): تلاقی دو خط نور در مرکز و دو حلقه ازدواج طلایی
+         صحنه ۲ (۳۶٪ تا ۷۴٪): ویدیوی کودکی (برآمده از قاب‌های kid1 و kid2 تا آغوش کودکی)
          =================================================================== -->
     <section id="stage2" class="story-layer">
-      <div class="pearl-glass rings-card">
-        <div class="rings-glow">
-          <svg width="132" height="86" viewBox="0 0 140 90" fill="none" aria-hidden="true">
-            <defs>
-              <linearGradient id="ringGradLeft" x1="15" y1="18" x2="90" y2="80" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#FFF4D4"/>
-                <stop offset="40%" stop-color="#D4AF37"/>
-                <stop offset="78%" stop-color="#E8CE8C"/>
-                <stop offset="100%" stop-color="#9A742B"/>
-              </linearGradient>
-              <linearGradient id="ringGradRight" x1="50" y1="15" x2="125" y2="82" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#FFF7DF"/>
-                <stop offset="35%" stop-color="#E0BC5B"/>
-                <stop offset="70%" stop-color="#C8A253"/>
-                <stop offset="100%" stop-color="#8F6922"/>
-              </linearGradient>
-            </defs>
-            <!-- حلقه اول -->
-            <circle cx="52" cy="49" r="26" stroke="url(#ringGradLeft)" stroke-width="5.6"/>
-            <!-- حلقه دوم درهم‌تنیده -->
-            <circle cx="88" cy="49" r="26" stroke="url(#ringGradRight)" stroke-width="5.6"/>
-            <!-- قوس تلاقی سه بعدی دو حلقه -->
-            <path d="M 68.5 28.8 A 26 26 0 0 1 77.8 49" stroke="url(#ringGradLeft)" stroke-width="5.8" stroke-linecap="round"/>
-            <!-- نگین الماس درخشان -->
-            <polygon points="88,13 95,21 88,29 81,21" fill="#FFFFFF" stroke="#C8A253" stroke-width="1.5"/>
-            <path d="M88 5V9.5M75 21H70.5M105.5 21H101M78.5 11.5L75.5 8.5M97.5 11.5L100.5 8.5" stroke="#D4AF37" stroke-width="1.4" stroke-linecap="round"/>
-          </svg>
-        </div>
-
-        <p id="captionRings" class="font-poetic gold-text" style="margin: 0; font-size: clamp(1.45rem, 4.8vw, 1.85rem); font-weight: 700; line-height: 1.75;">
-          تا روزی که مسیرهایمان به هم رسید...
-        </p>
-      </div>
-    </section>
-
-    <!-- ===================================================================
-         صحنه ۳ (۵۶٪ تا ۷۷٪): صعود مارپیچی خطوط نور و قاب طاقی عکس مشترک (couple.jpg)
-         =================================================================== -->
-    <section id="stage3" class="story-layer">
-      <div style="display: flex; flex-direction: column; align-items: center; gap: 1rem; max-width: 345px;">
-        <div class="arch-frame">
-          <div class="arch-inner">
-            <img
-              src="./couple.jpg"
-              alt="عکس مشترک مجید و یگانه"
-              draggable="false"
-              decoding="async"
-              class="crop-couple-today"
-              onerror="this.classList.add('img-missing')"
-            />
+      <div class="story-video-stage-wrap">
+        <div id="storyVideoFrame" class="story-video-frame">
+          <div class="story-video-inner">
+            <video
+              id="storyVideo"
+              class="story-video-el"
+              muted
+              playsinline
+              preload="metadata"
+              aria-label="ویدیوی داستان کودکی مجید و یگانه"
+            >
+              <source src="./gemini_generated_video%20%281%29.mp4" type="video/mp4" />
+            </video>
+            <div class="story-video-fallback" role="note">
+              <strong style="color: var(--gold-deep);">قصه عشق مجید و یگانه</strong>
+              <span>بارگذاری ویدیو با مشکل مواجه شد. برای ادامه روی دکمه پایین بزنید.</span>
+            </div>
           </div>
-
-          <!-- دسته گل سفید و برگ طلایی گوشه پایین قاب طاقی -->
-          <svg style="position:absolute; bottom:-14px; right:-14px; width:62px; height:62px; filter:drop-shadow(0 4px 10px rgba(154,116,43,0.22));" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-            <path d="M10 48 C20 35, 36 28, 52 30" stroke="#C8A253" stroke-width="1.5" stroke-linecap="round"/>
-            <ellipse cx="44" cy="24" rx="10" ry="5" transform="rotate(-25 44 24)" fill="#FFFFFF" stroke="#C8A253" stroke-width="0.9"/>
-            <circle cx="28" cy="34" r="9" fill="#FFFFFF" stroke="#E8CE8C" stroke-width="1"/>
-            <circle cx="38" cy="40" r="8" fill="#FFFFFF" stroke="#E8CE8C" stroke-width="1"/>
-            <circle cx="28" cy="34" r="3.5" fill="#D4AF37"/>
-            <circle cx="38" cy="40" r="3" fill="#D4AF37"/>
-          </svg>
         </div>
 
-        <div class="pearl-pill" style="padding: 0.6rem 1.25rem; border-radius: 9999px;">
-          <p id="captionCouple" class="font-poetic" style="margin: 0; font-size: clamp(1.2rem, 4.2vw, 1.48rem); font-weight: 700; color: var(--espresso);">
-            و امروز، آغاز یک زندگی ابدی در کنار هم
+        <div class="pearl-pill" style="padding: 0.5rem 1.15rem; border-radius: 9999px;">
+          <p id="captionRings" class="font-poetic" style="margin: 0; font-size: clamp(1.08rem, 3.8vw, 1.32rem); font-weight: 700; color: var(--espresso); line-height: 1.6;">
+            تا روزی که مسیرهایمان در تلاقی عشق یکی شد...
           </p>
+        </div>
+
+        <div class="story-video-controls">
+          <button type="button" id="storyVideoReplayBtn" class="outline-gold-btn story-video-ctrl-btn" onclick="replayChildhoodVideo()" aria-label="پخش مجدد ویدیو">
+            <svg width="15" height="15" style="color: var(--gold-deep);" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9" />
+            </svg>
+            <span id="storyVideoBtnLabel">پخش ویدیو</span>
+          </button>
+          <button type="button" class="gold-btn story-video-ctrl-btn" onclick="scrollToFinalCard()" aria-label="رفتن به کارت دعوت">
+            <span>ادامه به کارت دعوت</span>
+          </button>
         </div>
       </div>
     </section>
@@ -1275,33 +1240,6 @@
           <p id="cardInvitationText" class="invitation-prose">
             با افتخار، چشم‌انتظار حضور گرم شما در جشن پیوندمان هستیم
           </p>
-        </div>
-
-        <!-- ویدیوی داستان عشق -->
-        <div id="storyVideoSection" class="story-video-section">
-          <div class="story-video-header">
-            <p class="story-video-title">تیزر کوتاه داستان ما</p>
-            <p class="story-video-sub">پخش خودکار بی‌صدا (برای صدا لمس کنید)</p>
-          </div>
-          <div id="storyVideoFrame" class="story-video-frame">
-            <video
-              id="storyVideo"
-              class="story-video-el"
-              autoplay
-              muted
-              loop
-              playsinline
-              controls
-              preload="metadata"
-              aria-label="ویدیوی داستان عشق مجید و یگانه"
-            >
-              <source src="./gemini_generated_video%20%281%29.mp4" type="video/mp4" />
-            </video>
-            <div class="story-video-fallback" role="note">
-              <strong style="color: var(--gold-deep);">قصه عشق مجید و یگانه</strong>
-              <span>بارگذاری ویدیو با مشکل مواجه شد. لطفاً صفحه را دوباره بارگذاری کنید.</span>
-            </div>
-          </div>
         </div>
 
         <!-- تاریخ و ساعت مراسم -->
@@ -1379,20 +1317,13 @@
           </div>
         </div>
 
-        <!-- دکمه‌های کاربردی کارت نهایی: اعلام حضور، پیام یادگاری، موزیک، ذخیره در تقویم -->
+        <!-- دکمه‌های کاربردی کارت نهایی: اعلام حضور و پیام یادگاری، موزیک، ذخیره در تقویم -->
         <div class="actions-grid">
-          <button type="button" onclick="openRsvpModal()" class="gold-btn action-btn action-btn-full">
+          <button type="button" onclick="openCombinedModal()" class="gold-btn action-btn action-btn-full">
             <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-            </svg>
-            <span>اعلام حضور مهمان‌ها (RSVP)</span>
-          </button>
-
-          <button type="button" onclick="openGuestbookModal()" class="outline-gold-btn action-btn action-btn-full">
-            <svg width="16" height="16" style="color: var(--gold-deep);" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
             </svg>
-            <span>ارسال پیام یادگاری و تبریک</span>
+            <span>اعلام حضور و ثبت پیام یادگاری</span>
           </button>
 
           <button type="button" id="cardMusicBtn" onclick="toggleMusic()" class="outline-gold-btn action-btn">
@@ -1425,94 +1356,38 @@
   <div id="scrollTrack"></div>
 
   <!-- =====================================================================
-       مودال فرم ارسال پیام یادگاری / تبریک مهمانان
+       مودال یکپارچه اعلام حضور مهمان‌ها و دفتر یادگاری
        ===================================================================== -->
-  <div id="guestbookModal" class="modal-backdrop" onclick="handleBackdropClick(event)">
-    <div class="pearl-glass modal-panel" role="dialog" aria-modal="true" aria-labelledby="guestbookTitle">
+  <div id="combinedModal" class="modal-backdrop" onclick="handleBackdropClick(event)">
+    <div class="pearl-glass modal-panel" role="dialog" aria-modal="true" aria-labelledby="combinedTitle">
       <div style="display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(200, 162, 83, 0.25); padding-bottom: 0.7rem;">
         <div style="text-align: right;">
-          <h3 id="guestbookTitle" style="margin: 0; font-size: 0.96rem; font-weight: 800; color: var(--espresso);">دفتر یادگاری مهمانان</h3>
-          <p style="margin: 0.15rem 0 0 0; font-size: 0.72rem; color: var(--espresso-soft);">پیام تبریک و آرزوی زیبای خود را به یادگار بنویسید</p>
-        </div>
-        <button type="button" onclick="closeGuestbookModal()" class="modal-close-btn" aria-label="بستن">✕</button>
-      </div>
-
-      <div id="wishThankYou" class="thank-you-box" role="status" aria-live="polite">
-        <div style="width: 34px; height: 34px; border-radius: 9999px; background: linear-gradient(135deg, #E8CE8C, #C8A253); color: #FFFFFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 3px 10px rgba(200,162,83,0.3);">
-          <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-          </svg>
-        </div>
-        <div id="wishThankYouText" style="font-size: 0.78rem; font-weight: 700; color: var(--espresso); line-height: 1.7;">
-          پیام زیبای شما با موفقیت برای عروس و داماد ثبت شد. سپاس از مهر شما!
-        </div>
-      </div>
-
-      <div id="wishErrorBox" class="form-error-note" role="alert"></div>
-
-      <form id="guestbookForm" onsubmit="submitWish(event)" style="display: flex; flex-direction: column; gap: 0.7rem;" novalidate>
-        <input type="text" id="wishWebsite" name="website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
-        <label class="form-label" for="wishName">نام و نام خانوادگی</label>
-        <input
-          type="text"
-          id="wishName"
-          name="name"
-          required
-          maxlength="60"
-          autocomplete="name"
-          placeholder="نام و نام خانوادگی شما"
-          class="form-input"
-        />
-        <label class="form-label" for="wishText">متن پیام</label>
-        <textarea
-          id="wishText"
-          name="message"
-          rows="3"
-          required
-          maxlength="500"
-          placeholder="پیام تبریک و آرزوی شما برای عروس و داماد..."
-          class="form-input"
-          style="resize: none;"
-        ></textarea>
-        <button type="submit" id="wishSubmitBtn" class="gold-btn" style="width: 100%; min-height: 46px; padding: 0.76rem; border-radius: 0.85rem; font-size: 0.84rem; font-weight: 700;">
-          ثبت پیام یادگاری
-        </button>
-      </form>
-    </div>
-  </div>
-
-  <!-- =====================================================================
-       مودال اعلام حضور مهمان‌ها (RSVP)
-       ===================================================================== -->
-  <div id="rsvpModal" class="modal-backdrop" onclick="handleBackdropClick(event)">
-    <div class="pearl-glass modal-panel" role="dialog" aria-modal="true" aria-labelledby="rsvpTitle">
-      <div style="display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(200, 162, 83, 0.25); padding-bottom: 0.7rem;">
-        <div style="text-align: right;">
-          <h3 id="rsvpTitle" style="margin: 0; font-size: 0.96rem; font-weight: 800; color: var(--espresso);">اعلام حضور مهمان‌ها</h3>
+          <h3 id="combinedTitle" style="margin: 0; font-size: 0.96rem; font-weight: 800; color: var(--espresso);">اعلام حضور و پیام یادگاری</h3>
           <p style="margin: 0.15rem 0 0 0; font-size: 0.72rem; color: var(--espresso-soft);">پنج‌شنبه ۱۰ دی ۱۴۰۵ | ساعت ۱۹:۳۰ الی ۲۳:۰۰</p>
         </div>
-        <button type="button" onclick="closeRsvpModal()" class="modal-close-btn" aria-label="بستن">✕</button>
+        <button type="button" onclick="closeCombinedModal()" class="modal-close-btn" aria-label="بستن">✕</button>
       </div>
 
-      <div id="rsvpThankYou" class="thank-you-box" role="status" aria-live="polite">
+      <div id="combinedThankYou" class="thank-you-box" role="status" aria-live="polite">
         <div style="width: 34px; height: 34px; border-radius: 9999px; background: linear-gradient(135deg, #E8CE8C, #C8A253); color: #FFFFFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 3px 10px rgba(200,162,83,0.3);">
           <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
           </svg>
         </div>
-        <div id="rsvpThankYouText" style="font-size: 0.78rem; font-weight: 700; color: var(--espresso); line-height: 1.7;">
-          پاسخ شما با موفقیت ثبت شد. منتظر دیدار شما هستیم!
+        <div id="combinedThankYouText" style="font-size: 0.78rem; font-weight: 700; color: var(--espresso); line-height: 1.7;">
+          پاسخ و پیام زیبای شما با موفقیت ثبت شد. سپاس از مهر شما!
         </div>
       </div>
 
-      <div id="rsvpErrorBox" class="form-error-note" role="alert"></div>
+      <div id="combinedErrorBox" class="form-error-note" role="alert"></div>
 
-      <form id="rsvpForm" onsubmit="submitRsvp(event)" style="display: flex; flex-direction: column; gap: 0.7rem;" novalidate>
-        <input type="text" id="rsvpWebsite" name="website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
-        <label class="form-label" for="rsvpName">نام و نام خانوادگی</label>
+      <form id="combinedForm" onsubmit="submitCombined(event)" style="display: flex; flex-direction: column; gap: 0.7rem;" novalidate>
+        <input type="text" id="combinedWebsite" name="website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+        <label class="form-label" for="combinedName">نام و نام خانوادگی</label>
         <input
           type="text"
-          id="rsvpName"
+          id="combinedName"
           name="name"
           required
           maxlength="60"
@@ -1525,7 +1400,7 @@
         <div class="rsvp-choices" role="radiogroup" aria-label="وضعیت حضور">
           <label id="rsvpLabelYes" class="rsvp-choice selected-yes">
             <input type="radio" name="attending" value="yes" checked onchange="onRsvpChoiceChange()" />
-            <span>می‌آییم</span>
+            <span>با کمال میل می‌آییم</span>
           </label>
           <label id="rsvpLabelNo" class="rsvp-choice">
             <input type="radio" name="attending" value="no" onchange="onRsvpChoiceChange()" />
@@ -1533,19 +1408,19 @@
           </label>
         </div>
 
-        <label class="form-label" for="rsvpNote">یادداشت کوتاه (اختیاری)</label>
+        <label class="form-label" for="combinedMessage">پیام تبریک و آرزوی یادگاری (اختیاری)</label>
         <textarea
-          id="rsvpNote"
-          name="note"
-          rows="2"
-          maxlength="300"
-          placeholder="در صورت نیاز، توضیح کوتاهی بنویسید..."
+          id="combinedMessage"
+          name="message"
+          rows="3"
+          maxlength="500"
+          placeholder="پیام تبریک و آرزوی زیبای خود را برای مجید و یگانه بنویسید..."
           class="form-input"
           style="resize: none;"
         ></textarea>
 
-        <button type="submit" id="rsvpSubmitBtn" class="gold-btn" style="width: 100%; min-height: 46px; padding: 0.76rem; border-radius: 0.85rem; font-size: 0.84rem; font-weight: 700;">
-          ثبت اعلام حضور
+        <button type="submit" id="combinedSubmitBtn" class="gold-btn" style="width: 100%; min-height: 46px; padding: 0.76rem; border-radius: 0.85rem; font-size: 0.84rem; font-weight: 700;">
+          ثبت پاسخ و پیام
         </button>
       </form>
     </div>
@@ -1560,6 +1435,9 @@
     // تنها کافی است مقادیر زیر را ویرایش کنید تا در کل صفحه، روزشمار و تقویم اعمال شود.
     // =========================================================================
     const CONFIG = {
+      // ثانیه توقف ویدیوی کودکی (دقیقاً روی آغوش کودکی و پیش از تبدیل به بزرگسالی)
+      storyVideoStopAt: 5.95,
+
       // نام داماد و عروس (یا عنوان نمایشی زوج)
       groomName: 'مجید',
       brideName: 'یگانه',
@@ -1632,7 +1510,7 @@
       document.getElementById('captionKidGroom').textContent = CONFIG.story.kidGroomCaption;
       document.getElementById('captionKidBride').textContent = CONFIG.story.kidBrideCaption;
       document.getElementById('captionRings').textContent = CONFIG.story.ringsCaption;
-      document.getElementById('captionCouple').textContent = CONFIG.story.coupleCaption;
+      const capCoupleEl = document.getElementById('captionCouple'); if (capCoupleEl) capCoupleEl.textContent = CONFIG.story.coupleCaption;
 
       document.getElementById('cardBismillah').textContent = CONFIG.bismillahText;
       document.getElementById('cardEventTitle').textContent = CONFIG.eventTitle;
@@ -2264,7 +2142,6 @@
     const stage0 = document.getElementById('stage0');
     const stage1 = document.getElementById('stage1');
     const stage2 = document.getElementById('stage2');
-    const stage3 = document.getElementById('stage3');
     const finalCardLayer = document.getElementById('finalCardLayer');
     const progressBarFill = document.getElementById('progressBarFill');
     const progressPercent = document.getElementById('progressPercent');
@@ -2292,28 +2169,30 @@
     }
 
     function updateStagesDOM(p) {
-      // صحنه افتتاحیه (۰٪ تا ۱۱٪)
-      const a0 = 1 - rangeProgress(p, 0.02, 0.11);
+      // صحنه افتتاحیه (۰٪ تا ۱۲٪)
+      const a0 = 1 - rangeProgress(p, 0.02, 0.12);
       setLayerTransition(stage0, a0, -(1 - a0) * 26, 0.97 + a0 * 0.03);
 
-      // صحنه ۱: کودکی (۱۱٪ تا ۳۶٪)
-      const a1 = computeStageAlpha(p, 0.11, 0.17, 0.30, 0.36);
-      const y1 = p < 0.24 ? (1 - a1) * 26 : -(1 - a1) * 24;
-      setLayerTransition(stage1, a1, y1, 0.96 + a1 * 0.04);
+      // صحنه ۱: قاب‌های کودکی kid1.jpeg و kid2.jpeg (۱۲٪ تا ۳۶٪)
+      const a1 = computeStageAlpha(p, 0.12, 0.18, 0.30, 0.36);
+      const y1 = p < 0.24 ? (1 - a1) * 26 : -(1 - a1) * 18;
+      setLayerTransition(stage1, a1, y1, 0.95 + a1 * 0.05);
 
-      // صحنه ۲: تلاقی و حلقه‌های ازدواج (۳۶٪ تا ۵۶٪)
-      const a2 = computeStageAlpha(p, 0.36, 0.42, 0.50, 0.56);
-      const y2 = p < 0.46 ? (1 - a2) * 24 : -(1 - a2) * 22;
-      setLayerTransition(stage2, a2, y2, 0.96 + a2 * 0.04);
+      // صحنه ۲: ویدیوی داستان کودکی (۳۶٪ تا ۷۴٪) - ظهور نرم از دل دو قاب کودکی
+      const a2 = computeStageAlpha(p, 0.35, 0.43, 0.66, 0.74);
+      const y2 = p < 0.52 ? (1 - a2) * 18 : -(1 - a2) * 20;
+      const scale2 = 0.88 + a2 * 0.12;
+      setLayerTransition(stage2, a2, y2, scale2);
+      if (stage2) {
+        stage2.style.pointerEvents = a2 > 0.45 ? 'auto' : 'none';
+      }
+      if (typeof handleStage2VideoVisibility === 'function') {
+        handleStage2VideoVisibility(a2 > 0.55);
+      }
 
-      // صحنه ۳: قاب طاقی عکس مشترک (۵۶٪ تا ۷۷٪)
-      const a3 = computeStageAlpha(p, 0.56, 0.62, 0.71, 0.77);
-      const y3 = p < 0.66 ? (1 - a3) * 24 : -(1 - a3) * 22;
-      setLayerTransition(stage3, a3, y3, 0.96 + a3 * 0.04);
-
-      // صحنه ۴: کارت نهایی دعوت‌نامه (۷۷٪ تا ۱۰۰٪)
-      const a4 = rangeProgress(p, 0.77, 0.86);
-      setLayerTransition(finalCardLayer, a4, (1 - a4) * 26, 0.96 + a4 * 0.04);
+      // صحنه نهایی: کارت دعوت‌نامه (۷۴٪ تا ۱۰۰٪)
+      const a4 = rangeProgress(p, 0.74, 0.85);
+      setLayerTransition(finalCardLayer, a4, (1 - a4) * 24, 0.96 + a4 * 0.04);
       finalCardLayer.classList.toggle('interactive', a4 > 0.72);
 
       const pct = Math.round(p * 100);
@@ -2343,10 +2222,15 @@
     }
 
     function scrollToFirstScene() {
-      window.scrollTo({ top: getMaxScroll() * 0.22, behavior: 'smooth' });
+      window.scrollTo({ top: getMaxScroll() * 0.23, behavior: 'smooth' });
+    }
+
+    function scrollToFinalCard() {
+      window.scrollTo({ top: getMaxScroll(), behavior: 'smooth' });
     }
 
     function replayStory() {
+      if (typeof resetChildhoodVideoState === 'function') resetChildhoodVideoState();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -2403,18 +2287,30 @@
     }
 
     // =========================================================================
-    // ۶. کنترل ویدیوی داستان با Fallback تنها در صورت نبودن واقعی فایل
+    // ۶. ویدیوی داستان کودکی (توقف دقیق در CONFIG.storyVideoStopAt و انتقال نرم به کارت)
     // =========================================================================
     const storyVideo = document.getElementById('storyVideo');
     const storyVideoFrame = document.getElementById('storyVideoFrame');
-    const storyVideoIcon = document.getElementById('storyVideoIcon');
+    const storyVideoBtnLabel = document.getElementById('storyVideoBtnLabel');
 
-    function syncStoryVideoIcon() {
-      if (!storyVideo || !storyVideoIcon) return;
-      if (storyVideo.paused) {
-        storyVideoIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" d="M8 5v14l11-7z" />';
+    let isVideoStageActive = false;
+    let videoHasStoppedAtCut = false;
+    let videoAutoAdvanceDone = false;
+    let videoAdvanceTimer = null;
+
+    function getStopTimestamp() {
+      const val = Number(CONFIG.storyVideoStopAt);
+      return Number.isFinite(val) && val > 0 ? val : 5.95;
+    }
+
+    function syncVideoControlLabel() {
+      if (!storyVideoBtnLabel || !storyVideo) return;
+      if (videoHasStoppedAtCut) {
+        storyVideoBtnLabel.textContent = 'پخش مجدد';
+      } else if (storyVideo.paused) {
+        storyVideoBtnLabel.textContent = 'پخش ویدیو';
       } else {
-        storyVideoIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" d="M10 9v6m4-6v6" />';
+        storyVideoBtnLabel.textContent = 'توقف';
       }
     }
 
@@ -2422,46 +2318,122 @@
       if (storyVideoFrame) storyVideoFrame.classList.add('is-fallback');
     }
 
-    function toggleStoryVideo() {
-      if (!storyVideo || (storyVideoFrame && storyVideoFrame.classList.contains('is-fallback'))) return;
-      if (storyVideo.paused) {
-        if (storyVideo.ended) {
+    function resetChildhoodVideoState() {
+      clearTimeout(videoAdvanceTimer);
+      videoHasStoppedAtCut = false;
+      videoAutoAdvanceDone = false;
+      if (storyVideoFrame) storyVideoFrame.classList.remove('is-glowing');
+      if (storyVideo) {
+        try {
+          storyVideo.pause();
           storyVideo.currentTime = 0;
-        }
-        storyVideo.play().then(syncStoryVideoIcon).catch(() => {});
-      } else {
-        storyVideo.pause();
-        syncStoryVideoIcon();
+        } catch (_) {}
+      }
+      syncVideoControlLabel();
+    }
+
+    function finishChildhoodVideoAndAdvance(allowAutoScroll) {
+      if (videoHasStoppedAtCut) return;
+      videoHasStoppedAtCut = true;
+      if (storyVideo) {
+        try {
+          storyVideo.pause();
+          const stopAt = getStopTimestamp();
+          if (storyVideo.currentTime > stopAt) storyVideo.currentTime = stopAt;
+        } catch (_) {}
+      }
+      if (storyVideoFrame) storyVideoFrame.classList.add('is-glowing');
+      syncVideoControlLabel();
+
+      if (allowAutoScroll && !videoAutoAdvanceDone && isVideoStageActive) {
+        videoAutoAdvanceDone = true;
+        clearTimeout(videoAdvanceTimer);
+        videoAdvanceTimer = setTimeout(() => {
+          if (isVideoStageActive) {
+            scrollToFinalCard();
+          }
+        }, 900);
       }
     }
 
+    function handleStage2VideoVisibility(active) {
+      if (active === isVideoStageActive) return;
+      isVideoStageActive = active;
+
+      if (!storyVideo || (storyVideoFrame && storyVideoFrame.classList.contains('is-fallback'))) return;
+
+      if (active) {
+        if (!videoHasStoppedAtCut) {
+          storyVideoFrame.classList.add('is-glowing');
+          storyVideo.play().then(syncVideoControlLabel).catch(syncVideoControlLabel);
+        }
+      } else {
+        clearTimeout(videoAdvanceTimer);
+        if (!storyVideo.paused) {
+          try { storyVideo.pause(); } catch (_) {}
+        }
+        syncVideoControlLabel();
+      }
+    }
+
+    function replayChildhoodVideo() {
+      if (!storyVideo || (storyVideoFrame && storyVideoFrame.classList.contains('is-fallback'))) return;
+      clearTimeout(videoAdvanceTimer);
+
+      if (!videoHasStoppedAtCut && !storyVideo.paused) {
+        storyVideo.pause();
+        syncVideoControlLabel();
+        return;
+      }
+
+      if (videoHasStoppedAtCut) {
+        videoHasStoppedAtCut = false;
+        videoAutoAdvanceDone = true; // در پخش مجدد دستی، خودکار اسکرول نکند تا کاربر راحت ببیند
+        try { storyVideo.currentTime = 0; } catch (_) {}
+      }
+      if (storyVideoFrame) storyVideoFrame.classList.add('is-glowing');
+      storyVideo.play().then(syncVideoControlLabel).catch(syncVideoControlLabel);
+    }
+
     if (storyVideo) {
-      storyVideo.addEventListener('play', syncStoryVideoIcon);
-      storyVideo.addEventListener('pause', syncStoryVideoIcon);
+      const checkCutTime = () => {
+        if (videoHasStoppedAtCut || storyVideo.paused) return;
+        const stopAt = getStopTimestamp();
+        if (storyVideo.currentTime >= stopAt) {
+          finishChildhoodVideoAndAdvance(true);
+        }
+      };
+
+      storyVideo.addEventListener('timeupdate', checkCutTime);
+      storyVideo.addEventListener('play', () => {
+        syncVideoControlLabel();
+        if (storyVideoFrame) storyVideoFrame.classList.add('is-glowing');
+      });
+      storyVideo.addEventListener('pause', syncVideoControlLabel);
+      storyVideo.addEventListener('ended', () => finishChildhoodVideoAndAdvance(true));
       storyVideo.addEventListener('error', () => {
-        // فقط در صورت نبودن یا پشتیبانی‌نشدن کامل فایل ویدیو پیام جایگزین نمایش بده
         if (storyVideo.error && storyVideo.error.code === 4) {
           markStoryVideoFallback();
         }
       });
-      // تلاش نرم برای پخش خودکار بی‌صدا در موبایل
-      storyVideo.play().catch(() => {});
+
+      setInterval(() => {
+        if (isVideoStageActive && !videoHasStoppedAtCut && !storyVideo.paused) {
+          checkCutTime();
+        }
+      }, 60);
     }
 
     // =========================================================================
-    // ۷. دفتر یادگاری و اعلام حضور مهمان‌ها (ضدتکرار، تایم‌اوت، ضداسپم)
+    // ۷. فرم یکپارچه اعلام حضور مهمان‌ها و پیام یادگاری (ضدتکرار، تایم‌اوت، ضداسپم)
     // =========================================================================
     const REQUEST_TIMEOUT_MS = 15000;
     const DEDUP_WINDOW_MS = 5 * 60 * 1000;
     const SUBMIT_COOLDOWN_MS = 10000;
 
-    let isWishSubmitting = false;
-    let wishCooldownUntil = 0;
-    let wishCooldownTimer = null;
-
-    let isRsvpSubmitting = false;
-    let rsvpCooldownUntil = 0;
-    let rsvpCooldownTimer = null;
+    let isCombinedSubmitting = false;
+    let combinedCooldownUntil = 0;
+    let combinedCooldownTimer = null;
 
     function createSubmissionId(prefix) {
       const rand = Math.random().toString(36).slice(2, 10);
@@ -2552,34 +2524,23 @@
       }
     }
 
-    function openGuestbookModal() {
-      setBoxError('wishErrorBox', '');
-      document.getElementById('guestbookModal').classList.add('open');
-    }
-
-    function closeGuestbookModal() {
-      document.getElementById('guestbookModal').classList.remove('open');
-    }
-
-    function openRsvpModal() {
-      setBoxError('rsvpErrorBox', '');
+    function openCombinedModal() {
+      setBoxError('combinedErrorBox', '');
       onRsvpChoiceChange();
-      document.getElementById('rsvpModal').classList.add('open');
+      document.getElementById('combinedModal').classList.add('open');
     }
 
-    function closeRsvpModal() {
-      document.getElementById('rsvpModal').classList.remove('open');
+    function closeCombinedModal() {
+      document.getElementById('combinedModal').classList.remove('open');
     }
 
     function handleBackdropClick(e) {
-      if (e.target.id === 'guestbookModal') closeGuestbookModal();
-      if (e.target.id === 'rsvpModal') closeRsvpModal();
+      if (e.target.id === 'combinedModal') closeCombinedModal();
     }
 
     window.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
-        closeGuestbookModal();
-        closeRsvpModal();
+        closeCombinedModal();
       }
     });
 
@@ -2593,106 +2554,29 @@
       if (lblNo) lblNo.classList.toggle('selected-no', val === 'no');
     }
 
-    async function submitWish(e) {
+    async function submitCombined(e) {
       e.preventDefault();
-      if (isWishSubmitting) return;
-      if (Date.now() < wishCooldownUntil) {
-        showToast('پیام شما لحظاتی پیش ثبت شده است');
+      if (isCombinedSubmitting) return;
+      if (Date.now() < combinedCooldownUntil) {
+        showToast('پاسخ شما لحظاتی پیش ثبت شده است');
         return;
       }
 
-      const form = document.getElementById('guestbookForm');
-      const nameInput = document.getElementById('wishName');
-      const textInput = document.getElementById('wishText');
-      const hpInput = document.getElementById('wishWebsite');
-      const submitBtn = document.getElementById('wishSubmitBtn');
-      const thankYouBox = document.getElementById('wishThankYou');
+      const form = document.getElementById('combinedForm');
+      const nameInput = document.getElementById('combinedName');
+      const messageInput = document.getElementById('combinedMessage');
+      const hpInput = document.getElementById('combinedWebsite');
+      const submitBtn = document.getElementById('combinedSubmitBtn');
+      const thankYouBox = document.getElementById('combinedThankYou');
+      const thankYouText = document.getElementById('combinedThankYouText');
 
       const name = nameInput.value.trim();
-      const message = textInput.value.trim();
-      if (!name || !message) {
-        setBoxError('wishErrorBox', 'لطفاً نام و متن پیام تبریک را وارد کنید.');
-        return;
-      }
-
-      // ضداسپم (honeypot)
-      if (hpInput && hpInput.value.trim()) {
-        form.reset();
-        if (thankYouBox) thankYouBox.classList.add('visible');
-        return;
-      }
-
-      const fingerprint = `${name.toLowerCase()}||${message.toLowerCase()}`;
-      if (isDuplicateRecent('wedding_recent_wishes_v1', fingerprint)) {
-        setBoxError('wishErrorBox', 'این پیام در چند دقیقه اخیر ثبت شده است؛ نیازی به ارسال دوباره نیست.');
-        return;
-      }
-
-      setBoxError('wishErrorBox', '');
-      if (thankYouBox) thankYouBox.classList.remove('visible');
-      dismissMobileKeyboard();
-
-      isWishSubmitting = true;
-      submitBtn.disabled = true;
-      submitBtn.style.opacity = '0.72';
-      submitBtn.textContent = 'در حال ارسال...';
-
-      try {
-        const formData = new FormData();
-        formData.append('action', 'wish');
-        formData.append('submissionId', createSubmissionId('wish'));
-        formData.append('name', name);
-        formData.append('message', message);
-        formData.append('website', hpInput ? hpInput.value : '');
-
-        await postToAppsScript(formData);
-
-        recordRecent('wedding_recent_wishes_v1', fingerprint);
-        form.reset();
-        if (thankYouBox) thankYouBox.classList.add('visible');
-        const panel = document.querySelector('#guestbookModal .modal-panel');
-        if (panel) panel.scrollTop = 0;
-
-        wishCooldownUntil = Date.now() + SUBMIT_COOLDOWN_MS;
-        showToast('پیام زیبای شما با موفقیت ثبت شد');
-        if (wishCooldownTimer) clearTimeout(wishCooldownTimer);
-        startButtonCooldown(submitBtn, 'ثبت پیام یادگاری', () => wishCooldownUntil, t => { wishCooldownTimer = t; });
-      } catch (err) {
-        const msg = err && err.name === 'AbortError'
-          ? 'زمان انتظار برای ارسال تمام شد. لطفاً اینترنت را بررسی کرده و کمی بعد تلاش کنید.'
-          : 'خطا در ارسال پیام؛ لطفاً اتصال اینترنت را بررسی کنید.';
-        setBoxError('wishErrorBox', msg);
-        submitBtn.disabled = false;
-        submitBtn.style.opacity = '1';
-        submitBtn.textContent = 'ثبت پیام یادگاری';
-      } finally {
-        isWishSubmitting = false;
-      }
-    }
-
-    async function submitRsvp(e) {
-      e.preventDefault();
-      if (isRsvpSubmitting) return;
-      if (Date.now() < rsvpCooldownUntil) {
-        showToast('اعلام حضور شما لحظاتی پیش ثبت شده است');
-        return;
-      }
-
-      const form = document.getElementById('rsvpForm');
-      const nameInput = document.getElementById('rsvpName');
-      const noteInput = document.getElementById('rsvpNote');
-      const hpInput = document.getElementById('rsvpWebsite');
-      const submitBtn = document.getElementById('rsvpSubmitBtn');
-      const thankYouBox = document.getElementById('rsvpThankYou');
-      const thankYouText = document.getElementById('rsvpThankYouText');
-
-      const name = nameInput.value.trim();
-      const note = noteInput.value.trim();
+      const message = messageInput.value.trim();
       const selected = document.querySelector('input[name="attending"]:checked');
       const attending = selected ? selected.value : 'yes';
 
       if (!name) {
-        setBoxError('rsvpErrorBox', 'لطفاً نام و نام خانوادگی خود را وارد کنید.');
+        setBoxError('combinedErrorBox', 'لطفاً نام و نام خانوادگی خود را وارد کنید.');
         return;
       }
 
@@ -2704,58 +2588,64 @@
         return;
       }
 
-      const fingerprint = `${name.toLowerCase()}||${attending}||${note.toLowerCase()}`;
-      if (isDuplicateRecent('wedding_recent_rsvp_v1', fingerprint)) {
-        setBoxError('rsvpErrorBox', 'پاسخ حضور شما در چند دقیقه اخیر ثبت شده است؛ نیازی به ارسال دوباره نیست.');
+      const fingerprint = `${name.toLowerCase()}||${attending}||${message.toLowerCase()}`;
+      if (isDuplicateRecent('wedding_recent_combined_v1', fingerprint)) {
+        setBoxError('combinedErrorBox', 'پاسخ و پیام شما در چند دقیقه اخیر ثبت شده است؛ نیازی به ارسال دوباره نیست.');
         return;
       }
 
-      setBoxError('rsvpErrorBox', '');
+      setBoxError('combinedErrorBox', '');
       if (thankYouBox) thankYouBox.classList.remove('visible');
       dismissMobileKeyboard();
 
-      isRsvpSubmitting = true;
+      isCombinedSubmitting = true;
       submitBtn.disabled = true;
       submitBtn.style.opacity = '0.72';
       submitBtn.textContent = 'در حال ثبت...';
 
       try {
         const formData = new FormData();
-        formData.append('action', 'rsvp');
-        formData.append('submissionId', createSubmissionId('rsvp'));
+        formData.append('action', 'combined');
+        formData.append('submissionId', createSubmissionId('cmb'));
         formData.append('name', name);
         formData.append('attending', attending);
-        formData.append('note', note);
+        formData.append('message', message);
         formData.append('website', hpInput ? hpInput.value : '');
 
         await postToAppsScript(formData);
 
-        recordRecent('wedding_recent_rsvp_v1', fingerprint);
+        recordRecent('wedding_recent_combined_v1', fingerprint);
         if (thankYouText) {
-          thankYouText.textContent = attending === 'yes'
-            ? 'حضور شما با موفقیت ثبت شد. مشتاق دیدار شما هستیم!'
-            : 'پیام شما با موفقیت ثبت شد. ممنون از اطلاع‌رسانی‌تان و دلمان برایتان تنگ خواهد شد!';
+          if (attending === 'yes' && message) {
+            thankYouText.textContent = 'حضور و پیام زیبای شما با موفقیت ثبت شد. مشتاق دیدار شما هستیم!';
+          } else if (attending === 'yes') {
+            thankYouText.textContent = 'حضور شما با موفقیت ثبت شد. مشتاق دیدار شما هستیم!';
+          } else if (message) {
+            thankYouText.textContent = 'پاسخ و پیام محبت‌آمیز شما ثبت شد. دلمان برایتان تنگ خواهد شد!';
+          } else {
+            thankYouText.textContent = 'پاسخ شما با موفقیت ثبت شد. ممنون از اطلاع‌رسانی‌تان!';
+          }
         }
         form.reset();
         onRsvpChoiceChange();
         if (thankYouBox) thankYouBox.classList.add('visible');
-        const panel = document.querySelector('#rsvpModal .modal-panel');
+        const panel = document.querySelector('#combinedModal .modal-panel');
         if (panel) panel.scrollTop = 0;
 
-        rsvpCooldownUntil = Date.now() + SUBMIT_COOLDOWN_MS;
-        showToast('وضعیت حضور شما با موفقیت ثبت شد');
-        if (rsvpCooldownTimer) clearTimeout(rsvpCooldownTimer);
-        startButtonCooldown(submitBtn, 'ثبت اعلام حضور', () => rsvpCooldownUntil, t => { rsvpCooldownTimer = t; });
+        combinedCooldownUntil = Date.now() + SUBMIT_COOLDOWN_MS;
+        showToast('پاسخ شما با موفقیت ثبت شد');
+        if (combinedCooldownTimer) clearTimeout(combinedCooldownTimer);
+        startButtonCooldown(submitBtn, 'ثبت پاسخ و پیام', () => combinedCooldownUntil, t => { combinedCooldownTimer = t; });
       } catch (err) {
         const msg = err && err.name === 'AbortError'
           ? 'زمان انتظار برای ارسال تمام شد. لطفاً اینترنت را بررسی کرده و کمی بعد تلاش کنید.'
-          : 'خطا در ثبت اعلام حضور؛ لطفاً اتصال اینترنت را بررسی کنید.';
-        setBoxError('rsvpErrorBox', msg);
+          : 'خطا در ثبت اطلاعات؛ لطفاً اتصال اینترنت را بررسی کنید.';
+        setBoxError('combinedErrorBox', msg);
         submitBtn.disabled = false;
         submitBtn.style.opacity = '1';
-        submitBtn.textContent = 'ثبت اعلام حضور';
+        submitBtn.textContent = 'ثبت پاسخ و پیام';
       } finally {
-        isRsvpSubmitting = false;
+        isCombinedSubmitting = false;
       }
     }
 
