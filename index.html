@@ -7,14 +7,14 @@
   <meta name="description" content="پنج‌شنبه ۱۰ دی ۱۴۰۵ | ساعت ۱۹:۳۰ الی ۲۳:۰۰" />
   <meta property="og:title" content="دعوت‌نامه عروسی مجید و یگانه" />
   <meta property="og:description" content="پنج‌شنبه ۱۰ دی ۱۴۰۵ | ساعت ۱۹:۳۰ الی ۲۳:۰۰" />
-  <meta property="og:image" content="https://equlizer021.github.io/our-story/preview.jpg" />
+  <meta property="og:image" content="https://equlizer021.github.io/our-story/Gemini_Generated_Image_28f1fe8fd8be8054.jpeg" />
   <meta property="og:url" content="https://equlizer021.github.io/our-story/" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="fa_IR" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="دعوت‌نامه عروسی مجید و یگانه" />
   <meta name="twitter:description" content="پنج‌شنبه ۱۰ دی ۱۴۰۵ | ساعت ۱۹:۳۰ الی ۲۳:۰۰" />
-  <meta name="twitter:image" content="https://equlizer021.github.io/our-story/preview.jpg" />
+  <meta name="twitter:image" content="https://equlizer021.github.io/our-story/Gemini_Generated_Image_28f1fe8fd8be8054.jpeg" />
   <title>دعوت‌نامه عروسی مجید و یگانه | ۱۰ دی ۱۴۰۵</title>
 
   <!-- فونت فارسی Vazirmatn و Amiri -->
@@ -576,7 +576,7 @@
       gap: 0.85rem;
     }
 
-    /* قاب ویدیوی داستان عشق (story.mp4) */
+    /* قاب ویدیوی داستان عشق (gemini_generated_video (1).mp4) */
     .story-video-section {
       display: flex;
       flex-direction: column;
@@ -604,19 +604,21 @@
     .story-video-frame {
       position: relative;
       width: 100%;
-      aspect-ratio: 16 / 9;
-      border-radius: 1.15rem;
+      max-width: 245px;
+      margin: 0 auto;
+      aspect-ratio: 9 / 16;
+      border-radius: 1.25rem;
       overflow: hidden;
-      background: linear-gradient(145deg, #F7F0E2 0%, #EFE3C8 100%);
-      border: 1.2px solid rgba(200, 162, 83, 0.44);
-      box-shadow: 0 10px 26px rgba(154, 116, 43, 0.14);
+      background: #000000;
+      border: 1.5px solid rgba(200, 162, 83, 0.55);
+      box-shadow: 0 12px 28px rgba(154, 116, 43, 0.18);
     }
     .story-video-el {
       width: 100%;
       height: 100%;
       display: block;
       object-fit: cover;
-      background: #F7F0E2;
+      background: #000000;
     }
     .story-video-btn {
       position: absolute;
@@ -1275,11 +1277,11 @@
           </p>
         </div>
 
-        <!-- ویدیوی داستان عشق (story.mp4) -->
+        <!-- ویدیوی داستان عشق -->
         <div id="storyVideoSection" class="story-video-section">
           <div class="story-video-header">
             <p class="story-video-title">تیزر کوتاه داستان ما</p>
-            <p class="story-video-sub">برای پخش یا توقف لمس کنید</p>
+            <p class="story-video-sub">پخش خودکار بی‌صدا (برای صدا لمس کنید)</p>
           </div>
           <div id="storyVideoFrame" class="story-video-frame">
             <video
@@ -1289,27 +1291,15 @@
               muted
               loop
               playsinline
+              controls
               preload="metadata"
-              poster="./preview.jpg"
               aria-label="ویدیوی داستان عشق مجید و یگانه"
             >
-              <source src="./story.mp4" type="video/mp4" />
+              <source src="./gemini_generated_video%20%281%29.mp4" type="video/mp4" />
             </video>
-            <button
-              type="button"
-              id="storyVideoToggleBtn"
-              class="story-video-btn"
-              onclick="toggleStoryVideo()"
-              aria-label="پخش یا توقف ویدیو"
-              title="پخش یا توقف ویدیو"
-            >
-              <svg id="storyVideoIcon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M10 9v6m4-6v6" />
-              </svg>
-            </button>
             <div class="story-video-fallback" role="note">
               <strong style="color: var(--gold-deep);">قصه عشق مجید و یگانه</strong>
-              <span>ویدیوی این بخش به‌زودی در دسترس خواهد بود.</span>
+              <span>بارگذاری ویدیو با مشکل مواجه شد. لطفاً صفحه را دوباره بارگذاری کنید.</span>
             </div>
           </div>
         </div>
@@ -1535,24 +1525,12 @@
         <div class="rsvp-choices" role="radiogroup" aria-label="وضعیت حضور">
           <label id="rsvpLabelYes" class="rsvp-choice selected-yes">
             <input type="radio" name="attending" value="yes" checked onchange="onRsvpChoiceChange()" />
-            <span>با کمال میل می‌آییم</span>
+            <span>می‌آییم</span>
           </label>
           <label id="rsvpLabelNo" class="rsvp-choice">
             <input type="radio" name="attending" value="no" onchange="onRsvpChoiceChange()" />
             <span>متأسفانه نمی‌توانیم</span>
           </label>
-        </div>
-
-        <div id="rsvpCountWrap" class="rsvp-count-wrap visible">
-          <label class="form-label" for="rsvpGuests">تعداد مهمان‌ها</label>
-          <select id="rsvpGuests" name="guests" class="form-input">
-            <option value="1">۱ نفر</option>
-            <option value="2" selected>۲ نفر</option>
-            <option value="3">۳ نفر</option>
-            <option value="4">۴ نفر</option>
-            <option value="5">۵ نفر</option>
-            <option value="6">۶ نفر</option>
-          </select>
         </div>
 
         <label class="form-label" for="rsvpNote">یادداشت کوتاه (اختیاری)</label>
@@ -2425,7 +2403,7 @@
     }
 
     // =========================================================================
-    // ۶. کنترل ویدیوی داستان (story.mp4) با Fallback تمیز در صورت نبود فایل
+    // ۶. کنترل ویدیوی داستان با Fallback تنها در صورت نبودن واقعی فایل
     // =========================================================================
     const storyVideo = document.getElementById('storyVideo');
     const storyVideoFrame = document.getElementById('storyVideoFrame');
@@ -2460,13 +2438,14 @@
     if (storyVideo) {
       storyVideo.addEventListener('play', syncStoryVideoIcon);
       storyVideo.addEventListener('pause', syncStoryVideoIcon);
-      storyVideo.addEventListener('error', markStoryVideoFallback);
-      const sourceEl = storyVideo.querySelector('source');
-      if (sourceEl) {
-        sourceEl.addEventListener('error', markStoryVideoFallback);
-      }
+      storyVideo.addEventListener('error', () => {
+        // فقط در صورت نبودن یا پشتیبانی‌نشدن کامل فایل ویدیو پیام جایگزین نمایش بده
+        if (storyVideo.error && storyVideo.error.code === 4) {
+          markStoryVideoFallback();
+        }
+      });
       // تلاش نرم برای پخش خودکار بی‌صدا در موبایل
-      storyVideo.play().then(syncStoryVideoIcon).catch(syncStoryVideoIcon);
+      storyVideo.play().catch(() => {});
     }
 
     // =========================================================================
@@ -2609,11 +2588,9 @@
       const val = selected ? selected.value : 'yes';
       const lblYes = document.getElementById('rsvpLabelYes');
       const lblNo = document.getElementById('rsvpLabelNo');
-      const countWrap = document.getElementById('rsvpCountWrap');
 
       if (lblYes) lblYes.classList.toggle('selected-yes', val === 'yes');
       if (lblNo) lblNo.classList.toggle('selected-no', val === 'no');
-      if (countWrap) countWrap.classList.toggle('visible', val === 'yes');
     }
 
     async function submitWish(e) {
@@ -2704,7 +2681,6 @@
       const form = document.getElementById('rsvpForm');
       const nameInput = document.getElementById('rsvpName');
       const noteInput = document.getElementById('rsvpNote');
-      const guestsSelect = document.getElementById('rsvpGuests');
       const hpInput = document.getElementById('rsvpWebsite');
       const submitBtn = document.getElementById('rsvpSubmitBtn');
       const thankYouBox = document.getElementById('rsvpThankYou');
@@ -2714,7 +2690,6 @@
       const note = noteInput.value.trim();
       const selected = document.querySelector('input[name="attending"]:checked');
       const attending = selected ? selected.value : 'yes';
-      const guests = attending === 'yes' ? (guestsSelect.value || '1') : '0';
 
       if (!name) {
         setBoxError('rsvpErrorBox', 'لطفاً نام و نام خانوادگی خود را وارد کنید.');
@@ -2729,7 +2704,7 @@
         return;
       }
 
-      const fingerprint = `${name.toLowerCase()}||${attending}||${guests}||${note.toLowerCase()}`;
+      const fingerprint = `${name.toLowerCase()}||${attending}||${note.toLowerCase()}`;
       if (isDuplicateRecent('wedding_recent_rsvp_v1', fingerprint)) {
         setBoxError('rsvpErrorBox', 'پاسخ حضور شما در چند دقیقه اخیر ثبت شده است؛ نیازی به ارسال دوباره نیست.');
         return;
@@ -2750,7 +2725,6 @@
         formData.append('submissionId', createSubmissionId('rsvp'));
         formData.append('name', name);
         formData.append('attending', attending);
-        formData.append('guests', guests);
         formData.append('note', note);
         formData.append('website', hpInput ? hpInput.value : '');
 
@@ -2759,7 +2733,7 @@
         recordRecent('wedding_recent_rsvp_v1', fingerprint);
         if (thankYouText) {
           thankYouText.textContent = attending === 'yes'
-            ? `حضور شما (${toPersianDigits(guests, 0)} نفر) با موفقیت ثبت شد. مشتاق دیدار شما هستیم!`
+            ? 'حضور شما با موفقیت ثبت شد. مشتاق دیدار شما هستیم!'
             : 'پیام شما با موفقیت ثبت شد. ممنون از اطلاع‌رسانی‌تان و دلمان برایتان تنگ خواهد شد!';
         }
         form.reset();
