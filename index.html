@@ -620,6 +620,51 @@
       display: block;
       object-fit: cover;
       background: #F4E9D2;
+      cursor: pointer;
+    }
+    .story-video-play-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      background: rgba(58, 50, 41, 0.16);
+      border: none;
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+      z-index: 3;
+      transition: opacity 0.25s ease;
+    }
+    .story-video-play-overlay.is-hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .story-video-play-circle {
+      width: 62px;
+      height: 62px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 2px solid rgba(200, 162, 83, 0.72);
+      box-shadow: 0 10px 26px rgba(58, 50, 41, 0.26);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold-deep);
+    }
+    .story-video-play-hint {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.55);
+      background: rgba(58, 50, 41, 0.42);
+      padding: 0.22rem 0.7rem;
+      border-radius: 9999px;
+    }
+    .story-video-frame.is-fallback .story-video-play-overlay {
+      display: none;
     }
     .story-video-controls {
       display: flex;
@@ -1182,11 +1227,27 @@
               class="story-video-el"
               muted
               playsinline
-              preload="metadata"
+              webkit-playsinline
+              preload="auto"
+              onclick="replayChildhoodVideo()"
               aria-label="ویدیوی داستان کودکی مجید و یگانه"
             >
               <source src="./gemini_generated_video%20%281%29.mp4" type="video/mp4" />
             </video>
+            <button
+              type="button"
+              id="storyVideoPlayOverlay"
+              class="story-video-play-overlay"
+              onclick="replayChildhoodVideo()"
+              aria-label="پخش ویدیو"
+            >
+              <span class="story-video-play-circle">
+                <svg width="26" height="26" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M8 5v14l11-7z" />
+                </svg>
+              </span>
+              <span id="storyVideoOverlayHint" class="story-video-play-hint">برای پخش لمس کنید</span>
+            </button>
             <div class="story-video-fallback" role="note">
               <strong style="color: var(--gold-deep);">قصه عشق مجید و یگانه</strong>
               <span>بارگذاری ویدیو با مشکل مواجه شد. برای ادامه روی دکمه پایین بزنید.</span>
@@ -2292,6 +2353,14 @@
     const storyVideo = document.getElementById('storyVideo');
     const storyVideoFrame = document.getElementById('storyVideoFrame');
     const storyVideoBtnLabel = document.getElementById('storyVideoBtnLabel');
+    const storyVideoPlayOverlay = document.getElementById('storyVideoPlayOverlay');
+    const storyVideoOverlayHint = document.getElementById('storyVideoOverlayHint');
+
+    if (storyVideo) {
+      storyVideo.muted = true;
+      storyVideo.defaultMuted = true;
+      storyVideo.playsInline = true;
+    }
 
     let isVideoStageActive = false;
     let videoHasStoppedAtCut = false;
@@ -2304,13 +2373,22 @@
     }
 
     function syncVideoControlLabel() {
-      if (!storyVideoBtnLabel || !storyVideo) return;
-      if (videoHasStoppedAtCut) {
-        storyVideoBtnLabel.textContent = 'پخش مجدد';
-      } else if (storyVideo.paused) {
-        storyVideoBtnLabel.textContent = 'پخش ویدیو';
-      } else {
-        storyVideoBtnLabel.textContent = 'توقف';
+      if (!storyVideo) return;
+      if (storyVideoBtnLabel) {
+        if (videoHasStoppedAtCut) {
+          storyVideoBtnLabel.textContent = 'پخش مجدد';
+        } else if (storyVideo.paused) {
+          storyVideoBtnLabel.textContent = 'پخش ویدیو';
+        } else {
+          storyVideoBtnLabel.textContent = 'توقف';
+        }
+      }
+      if (storyVideoPlayOverlay) {
+        const shouldShow = storyVideo.paused || videoHasStoppedAtCut;
+        storyVideoPlayOverlay.classList.toggle('is-hidden', !shouldShow);
+      }
+      if (storyVideoOverlayHint) {
+        storyVideoOverlayHint.textContent = videoHasStoppedAtCut ? 'پخش مجدد' : 'برای پخش لمس کنید';
       }
     }
 
